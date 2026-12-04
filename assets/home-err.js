@@ -10,7 +10,7 @@
   var T = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
   var SKIP = /speak|^sp$|intro|cover|start|result|^res$|total|finish|done|^end|send|name/i;
   var BAD = '.wrong,.bad,.no';
-  var ROW = '.tk-row,.row:not(.opts),.fr,.mb,.q,.item,.qrow,li,tr';
+  var ROW = '.tk-row,.q-text,.row:not(.opts):not(.q-opts):not(.seg),.fr,.mb,.q,.item,.qrow,li,tr';
   var OPT = 'button,.opt,.chip,.tile,label,[data-oi]';
   var KIDS = ':scope > button, :scope > .opt, :scope > .chip, :scope > .tile, :scope > label, :scope > [data-oi]';
   // класс или встроенный стиль (часть шаблонов красит выбранное/верное прямо в style)
@@ -48,12 +48,12 @@
       var sel = bad.length ? bad : opts.filter(function (o) { return cls(o, RSEL) && !cls(o, RGOOD); });
       var s = sel.map(function (o) { return T(o.textContent); }).join('/');
       var g = good.filter(function (o) { return sel.indexOf(o) < 0; }).map(function (o) { return T(o.textContent); }).join('/');
-      var fix = p.nextElementSibling && p.nextElementSibling.classList.contains('fix');
+      var fix = p.nextElementSibling && (p.nextElementSibling.classList.contains('fix') || p.nextElementSibling.classList.contains('tkey'));
       var t = (s ? ' ✗' + s : ' ✗(не выбрано)') + (g && !fix ? ' (верно: ' + g + ')' : '') + ' ';
       var span = document.createElement('span'); span.textContent = t;
       if (p === c) { opts.forEach(function (o, i) { if (i === 0) o.replaceWith(span); else o.remove(); }); } else p.replaceWith(span);
     });
-    c.querySelectorAll('.fix').forEach(function (x) { x.textContent = ' (верно: ' + T(x.textContent) + ') '; });
+    c.querySelectorAll('.fix,.tkey').forEach(function (x) { x.textContent = ' (верно: ' + T(x.textContent) + ') '; });
     c.querySelectorAll('.wrong,.bad,.no').forEach(function (x) { if (x !== c && !x.querySelector('.wrong,.bad,.no') && T(x.textContent).indexOf('✗') < 0) x.textContent = ' ✗' + T(x.textContent) + ' '; });
     c.querySelectorAll('.num').forEach(function (x) { x.textContent = T(x.textContent) + ') '; });
     var s = T(c.textContent);
@@ -104,13 +104,56 @@
     setTimeout(function () { pending = null; }, 20000);
     return pending;
   }
-  window.HomeErr = { collect: collect, scan: scan };
+  // ── режим теста (04.12.2026, Оксана): до отправки — без «верно/неверно» и без «пройти заново»; после — «Твои ошибки» ──
+  var KEY = 'he-sent:' + location.pathname;
+  var lsGet = function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (x) { return null; } };
+  var lsSet = function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (x) {} };
+  var NEU = 'outline-color:transparent!important;box-shadow:none!important;text-decoration:none!important;animation:none!important;';
+  var SELB = 'background:#FFF4CC!important;color:#22183A!important;border-color:#F5C842!important;text-decoration:none!important;animation:none!important;';
+  var css = [
+    'body:not(.he-sent) .slide[data-key] :is(.fix,.tkey){display:none!important}',
+    'body:not(.he-sent) .slide[data-key] :is(.tk-row,.row,.fr,.card,.mb,.pic,.photo,.pc,.numb).ok,body:not(.he-sent) .slide[data-key] :is(.tk-row,.row,.fr,.card,.mb,.pic,.photo,.pc).bad,body:not(.he-sent) .slide[data-key] :is(.card,.mb,.pic,.photo,.pc,.fr).wrong,body:not(.he-sent) .slide[data-key] :is(.card,.mb,.pic,.photo,.pc,.fr).right,body:not(.he-sent) .slide[data-key] :is(.card,.mb,.pic,.photo,.pc,.fr).good{' + NEU + '}',
+    // выбранный ребёнком ответ — нейтрально-жёлтым (и неверный, и верный выглядят одинаково)
+    'body:not(.he-sent) .slide[data-key] :is(.btn,.chip,.tile,.gap,.w,.o,.opt,.numb,label,span,button,input,.tin):is(.wrong,.bad,.no,.good,.right,.ok):not(.tk-row){' + SELB + '}',
+    // «верный» вариант рядом с неверно выбранным — это подсказка, показываем как невыбранный
+    'body:not(.he-sent) .slide[data-key] :is(.wrong,.bad,.no) ~ :is(.right,.good,.ok),body:not(.he-sent) .slide[data-key] :is(.right,.good,.ok):has(~ :is(.wrong,.bad,.no)){background:revert-layer!important;background:#fff!important;color:inherit!important;border-color:#E2D8F5!important;outline-color:transparent!important}',
+    // шаблоны, где отметка стоит прямо в style
+    'body:not(.he-sent) .slide[data-key] [style*="line-through"]{' + SELB + '}',
+    'body:not(.he-sent) .slide[data-key] [style*="solid var(--good)"]:not([style*="line-through"]){outline-color:transparent!important}',
+    'body:not(.he-sent) .slide[data-key] [style*="solid var(--good)"][style*="var(--honey)"]{outline:3px solid #F5C842!important}',
+    '#resetBtn{display:none!important}',
+    '#he-errs{margin-top:14px;text-align:left;background:#fff;color:#22183A;border-radius:16px;padding:14px 16px;box-shadow:0 8px 18px rgba(30,10,70,.18);font-size:15px;line-height:1.45}',
+    '#he-errs h3{margin:0 0 6px;font-size:17px}#he-errs .t{font-weight:800;margin-top:10px}#he-errs ul{margin:4px 0 0;padding-left:18px}#he-errs li{margin:3px 0}#he-errs .bad{color:#C0392B;text-decoration:line-through}#he-errs .ok{color:#17803D;font-weight:700}'
+  ].join('\n');
+  function addCss() { if (document.getElementById('he-css')) return; var st = document.createElement('style'); st.id = 'he-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
+  addCss();
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function showErrs(e) {
+    document.body.classList.add('he-sent');
+    var host = document.getElementById('doneMsg') || document.getElementById('doneBtn');
+    if (!host) return;
+    var box = document.getElementById('he-errs') || document.createElement('div'); box.id = 'he-errs';
+    var lines = String(e || '').split('\n').filter(Boolean);
+    if (!lines.length) { box.innerHTML = '<h3>🌟 Ошибок нет — всё верно!</h3>'; }
+    else box.innerHTML = '<h3>Твои ошибки</h3><div style="font-size:13px;color:#6B6280">Красным — твой ответ, зелёным — правильный. Разбери их с учителем на уроке.</div>' +
+      lines.map(function (l) { var i = l.indexOf(': '), head = i < 0 ? '' : l.slice(0, i), body = i < 0 ? l : l.slice(i + 2);
+        return (head ? '<div class="t">' + esc(head) + '</div>' : '') + '<ul>' + body.split(' | ').map(function (x) {
+          var h = esc(x).replace(/✗([^(|]*?)(?=\s*\(верно:|$)/, '<span class="bad">$1</span>').replace(/\(верно: ([^)]*)\)/, '→ <span class="ok">$1</span>');
+          return '<li>' + h + '</li>'; }).join('') + '</ul>'; }).join('');
+    if (!box.parentNode) host.parentNode.insertBefore(box, host.nextSibling);
+  }
+  function onSent(e) { lsSet({ at: Date.now(), e: e || '' }); try { showErrs(e); } catch (x) {} }
+  function boot() { var v = lsGet(); if (v) showErrs(v.e); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.HomeErr = { collect: collect, scan: scan, _sent: onSent };
   var of = window.fetch;
   if (!of || of.__homeErr) return;
   var nf = function (u, o) {
     if (typeof u === 'string' && u.indexOf('/home-done?') >= 0 && u.indexOf('&e=') < 0) {
-      return scan().then(function (e) { return of.call(window, u + '&e=' + encodeURIComponent(e || '-'), o); },
-                          function () { return of.call(window, u, o); });
+      return scan().then(function (e) {
+        return of.call(window, u + '&e=' + encodeURIComponent(e || '-'), o).then(function (r) { if (r && r.ok) onSent(e); return r; });
+      }, function () { return of.call(window, u, o); });
     }
     return o === undefined ? of.call(window, u) : of.call(window, u, o);
   };
