@@ -1,0 +1,21 @@
+@font-face{font-family:Baloo;src:url('../canteen/baloo.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#f3eeff;color:#2a2140;font:17px system-ui,sans-serif}
+header{background:#5b37b7;color:white;padding:28px 18px 34px}
+header>div,main{max-width:760px;margin:auto}header a{color:white}header p{margin:16px 0 4px}
+h1,h2{font-family:Baloo,system-ui,sans-serif;line-height:1.16}h1{font-size:clamp(35px,8vw,60px);margin:7px 0}
+.zh{font-family:'PingFang SC','Noto Sans SC',sans-serif;font-weight:700}header .zh{font-size:30px}
+main{padding:16px 14px 50px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button,.button{font:inherit;font-weight:650;border:1px solid #d5c9ef;border-radius:12px;padding:9px 13px;background:white;color:#39246b;cursor:pointer;min-height:44px}
+button[aria-pressed=true],.primary{background:#6c3fc5;color:white;border-color:#6c3fc5}
+button[aria-pressed=true] small{color:#fff}.film-link{display:inline-flex;align-items:center;text-decoration:none;margin:0 4px 8px 0}
+button:disabled{opacity:.55;cursor:default}section{background:white;border-radius:20px;padding:clamp(14px,4vw,27px);margin-bottom:20px}
+h2{font-size:30px;margin:0 0 10px}.note,small{color:#5d5277}.rows{display:grid;gap:8px}
+.line{text-align:left;display:grid;gap:3px}.line .zh{font-size:22px}.line small{font-weight:500}
+h3{margin:20px 0 8px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:750;margin-bottom:8px}
+.choices,.bar{display:flex;flex-wrap:wrap;gap:8px}.status{min-height:1.4em;font-weight:650}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.tile{display:grid;justify-items:center;gap:4px;padding:6px}
+img{display:block;width:100%;height:100px;object-fit:contain}.project > div{margin-bottom:16px}
+.prompts{display:grid;gap:10px;padding-left:22px}.role[data-active=true]{background:#f3eeff;outline:2px solid #6c3fc5}
+.role{padding:8px;border-radius:8px}.caption{font-size:21px}
+select{font:inherit;max-width:100%;padding:8px;border:1px solid #d5c9ef;border-radius:8px;background:white}
+:focus-visible{outline:3px solid #ab6111;outline-offset:3px}@media print{header{background:white;color:#222}header a,nav,button{display:none!important}main{padding:0}section{break-inside:avoid}}
