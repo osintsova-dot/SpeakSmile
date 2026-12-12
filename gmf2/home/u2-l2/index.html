@@ -561,7 +561,8 @@ body{font-family:var(--f);color:#fff;position:relative;text-align:center;
 .steps .card.ok{outline-color:var(--good)}
 .steps .card.no{outline-color:var(--red);animation:shake .4s}
 
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -793,7 +794,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=KEYS.filter(k=>d[k]).length; if(cnt<4){ m.textContent='Сделай хотя бы четыре шага — тогда можно отправлять!'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true;
   const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${cnt}&m=${KEYS.length}&f=${P.rule}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); m.textContent='🎉 Молодец! Учитель уже знает.'; burst(); burst(); }
   catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; } };
 

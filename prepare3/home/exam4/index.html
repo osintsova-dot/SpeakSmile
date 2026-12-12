@@ -392,7 +392,8 @@ details.txt summary::-webkit-details-marker{display:none}
 .result .rrow{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;margin:4px 0;font-weight:700}
 .result .rrow.tot{background:var(--honey);color:var(--pd);font-size:18px}.result .rrow.todo{opacity:.55}
 .oimg{display:block;width:96px;max-width:26vw;height:auto;border-radius:8px;margin-top:4px;background:#fff}.opts .btn .oimg{width:100%;max-width:150px}.tapbox{line-height:2.1;text-align:left;font-size:17px}.tapbox button{font:inherit;border:0;background:none;color:inherit;padding:2px 3px;border-radius:6px;cursor:pointer}.tapbox button.ok{background:var(--honey);color:var(--pd);font-weight:800}.tapbox button.no{background:#fde8e8;color:var(--red)}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="top">
   <div class="brand">Speak<b>&amp;</b>Smile · урок дома</div>
@@ -710,7 +711,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=KEYS.filter(k=>d[k]).length; const need=8; if(cnt<need){ m.textContent='Сделай хотя бы '+need+' шагов из '+KEYS.length+' — тогда можно отправлять'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true;
   const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${typeof sendScore==='function'?sendScore():cnt}&m=${typeof sendMax==='function'?sendMax():KEYS.length}&f=${typeof sendF==='function'?sendF():cnt}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); m.textContent='🎉 Отправлено! Учитель уже видит.'; burst(); burst(); } catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; } };
 function copyLink(btn,url){ const done=ok=>{ toast(ok?'Ссылка скопирована ✓':'Не скопировалось — скопируй адрес из строки браузера'); if(ok&&btn){ btn.classList.add('ok'); setTimeout(()=>btn.classList.remove('ok'),1600); } };
   const legacy=()=>{ try{ const t=document.createElement('textarea'); t.value=url; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,url.length); const ok=document.execCommand('copy'); t.remove(); return ok; }catch(e){ return false; } };

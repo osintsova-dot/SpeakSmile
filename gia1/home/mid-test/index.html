@@ -267,7 +267,8 @@ h1,h2,.sent,.cover h1{letter-spacing:-.01em}
 .btn,.card,.lesson{font-family:var(--f)}
 
 .bank .btn.sel{background:var(--honey)}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="top">
   <div class="brand">Speak<b>&</b>Smile · урок дома</div>
@@ -568,7 +569,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=KEYS.filter(k=>d[k]&&k!=='sp').length; const need=14; if(cnt<need){ m.textContent='Сделай хотя бы '+need+' шагов из '+KEYS.length+' — тогда можно отправлять'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true;
   const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${typeof sendScore==='function'?sendScore():cnt}&m=${typeof sendMax==='function'?sendMax():KEYS.length}&f=${typeof sendF==='function'?sendF():cnt}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); } catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; return; }
   if(typeof spkAfter==='function'&&!(await spkAfter(n,m))) return;
   m.textContent=P.speak?'🎉 Отправлено! Учитель видит результат и послушает Speaking.':'🎉 Отправлено! Учитель уже видит.'; burst(); burst(); };

@@ -804,7 +804,8 @@ body{font-family:var(--f);color:#fff;position:relative;text-align:center;
 .x-ff h4{margin:6px 0 2px;color:var(--honey);font-size:16px}
 .x-tab{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;font-weight:700;font-size:clamp(12px,3.4vw,14px);margin:6px 0}
 .x-tab td,.x-tab th{padding:5px 6px;border-bottom:1px solid #EEE7FA;text-align:left} .x-tab th{background:#F3EEFF;color:var(--p)}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -1148,7 +1149,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=KEYS.filter(k=>d[k]).length; if(cnt<4){ m.textContent='Сделай хотя бы четыре шага — тогда можно отправлять!'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true; const fk=Object.keys(SCORE)[0];
   const qs=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${cnt}&m=${KEYS.length}&f=${fk?SCORE[fk]():0}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+qs,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+qs,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); m.textContent='🎉 Молодец! Учитель уже знает.'; burst(); burst(); }
   catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; } };
 function copyLink(btn,url){ const done=ok=>{ toast(ok?'Ссылка скопирована ✓':'Не скопировалось — скопируй адрес из строки браузера'); if(ok&&btn){ btn.classList.add('ok'); setTimeout(()=>btn.classList.remove('ok'),1600); } };

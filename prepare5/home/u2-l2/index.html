@@ -387,7 +387,8 @@ details.txt summary::-webkit-details-marker{display:none}
 .nrow{font-size:14px;line-height:1.5;margin:6px 0}.nrow .inp.ln{display:inline-block;width:8.5em;padding:3px 8px;font-size:15px;min-height:0;margin:0 3px}.lv{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:700}.lv.good{background:#CFF5E1}.lv.bad{background:#FBD5D5}
 .tkh,.tkr{display:grid;grid-template-columns:1fr 40px 40px;gap:6px;align-items:center}.tkh b{text-align:center;color:var(--honey)}.tkr span{text-align:left}.tkr{background:#fff;color:#2a1a5e;border-radius:10px;padding:4px 8px;margin:4px 0;font-size:14px}
 .tkc{all:unset;cursor:pointer;width:34px;height:30px;border-radius:8px;background:#EEE9FB;text-align:center;font-weight:800}.tkc.on{background:var(--honey)}.tkc.good{box-shadow:0 0 0 2px #1FB36B inset}.tkc.bad{box-shadow:0 0 0 2px #E5484D inset}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="top">
   <div class="brand">Speak<b>&amp;</b>Smile · урок дома</div>
@@ -711,7 +712,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=KEYS.filter(k=>d[k]).length; const need=9; if(cnt<need){ m.textContent='Сделай хотя бы '+need+' шагов из '+KEYS.length+' — тогда можно отправлять'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true;
   const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${typeof sendScore==='function'?sendScore():cnt}&m=${typeof sendMax==='function'?sendMax():KEYS.length}&f=${typeof sendF==='function'?sendF():cnt}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); } catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; return; }
   const spk=typeof spkCount==='function'?await spkCount():0; if(spk&&!(await spkAfter(n,m))) return;
   m.textContent=spk?'🎉 Отправлено! Учитель видит урок и послушает твои ответы.':'🎉 Отправлено! Учитель уже видит.'; burst(); burst(); };

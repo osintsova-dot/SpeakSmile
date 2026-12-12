@@ -123,7 +123,8 @@ details.par p{margin:8px 0 0}
 .tc.win{box-shadow:0 0 0 5px var(--honey),0 6px 0 rgba(108,63,197,.2)}
 .who{font-weight:800;font-size:20px;color:var(--p);min-height:30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="sky" aria-hidden="true"><i style="top:8%;animation-duration:70s"></i><i style="top:22%;animation-duration:95s;animation-delay:-40s;transform:scale(.7)"></i><i style="top:40%;animation-duration:120s;animation-delay:-80s"></i></div>
 
@@ -324,7 +325,7 @@ const SC={
    if(n<Math.min(4,STOPS.length)){m.textContent='Пройдите ещё кружки — нужно хотя бы 4 звезды ⭐';return;}
    m.textContent='Отправляю…';$('#sendBtn').disabled=true;
    const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(nm)}&s=${n}&m=${STOPS.length}&f=0&d=${STOPS.map(s=>P.done[s.k]?1:0).join('')}`;
-   try{await Promise.any(SRV.map(u=>fetch(u+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())));m.textContent='🎉 Молодец! Учитель уже знает.';burst(40);play('bye');}
+   try{await Promise.any(SRV.map(u=>(window.HomeLessonTime?.send || fetch)(u+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())));m.textContent='🎉 Молодец! Учитель уже знает.';burst(40);play('bye');}
    catch(e){m.textContent='Не отправилось — проверьте интернет и нажмите ещё раз.';$('#sendBtn').disabled=false;}};}
 };
 paintMap();

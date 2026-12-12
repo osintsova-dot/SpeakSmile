@@ -464,7 +464,8 @@ body{font-family:var(--f);color:#fff;position:relative;text-align:center;
 .pl-val{font-weight:800;font-size:14px;color:var(--p);min-width:48px}
 .pl-val.good{color:var(--good)}.pl-val.wrong{color:var(--red);text-decoration:line-through}
 .pal i.fix{position:static;font-style:normal}
-</style></head>
+</style><script src=/assets/home-lesson-time.js></script>
+</head>
 <body>
 <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -718,7 +719,7 @@ $('#doneBtn').onclick=async()=>{ const n=$('#kidName').value.trim(); const m=$('
   const d=doneMap(), cnt=[1,2,3,4,5].filter(k=>P.done[k]).length; if(cnt<5){ m.textContent='Сначала сделай все пять заданий.'; return; }
   m.textContent='Отправляю…'; $('#doneBtn').disabled=true;
   const q=`/home-done?l=${LESSON}&n=${encodeURIComponent(n)}&s=${total()}&m=50&f=${[1,2,3,4,5].map(k=>P.score[k]).join('-')}${P.speak?'-S':''}&d=${KEYS.map(k=>d[k]?1:0).join('')}`;
-  const one=s=>fetch(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
+  const one=s=>(window.HomeLessonTime?.send || fetch)(s+q,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
   try{ await Promise.any(SRV.map(one)); } catch(e){ m.textContent='Не отправилось — проверь интернет и нажми ещё раз.'; $('#doneBtn').disabled=false; return; }
   if(P.speak){ m.textContent='Письменная часть ушла. Отправляю записи Speaking…';
     try{ await SpeakRec.submit({lesson:LESSON,name:n,written:total(),wmax:50,parts:SPK.map(x=>({id:x.id,label:x.label,max:x.max,q:x.t||x.q.replace(/<[^>]+>/g,'')}))}); }
