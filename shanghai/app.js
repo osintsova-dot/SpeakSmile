@@ -9,7 +9,7 @@ function updateMessage(){
   const lang=form.elements.lang.value, age=byId('age').value, level=byId('level').value;
   byId('level-box').hidden=lang!=='en';
   byId('level').disabled=lang!=='en';
-  const lines=['📝 Шанхай 2027. Здравствуйте! Пригласите нас на собрание по поездке со 2 августа.'];
+  const lines=['📝 Шанхай 2027. Здравствуйте! Пригласите нас на встречу по поездке со 2 августа.'];
   if(age) lines.push('К поездке ребёнку будет '+age+'.');
   if(lang==='en') lines.push('Интересует английский с носителем. '+(level?'Уровень — '+level.toLowerCase().replace(/^([abc])/,m=>m.toUpperCase())+'.':'Нужна помощь с определением уровня.'));
   else if(lang==='zh') lines.push('Интересует китайский как основной курс.');
