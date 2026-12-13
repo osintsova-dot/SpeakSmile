@@ -18,7 +18,7 @@
 <link rel="preload" href="img/shanghai.webp" as="image">
 <link rel="preload" href="fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <header>
@@ -58,7 +58,7 @@
     </article>
     <article class="chn"><span aria-hidden="true" class="glyph" lang="zh">中</span>
       <h3>Китайский</h3>
-      <p>Можно с нуля. В университете проверят знания и подберут группу. Даже если от нас на китайский захотят всего несколько человек.</p>
+      <p>Можно с нуля. Если английская группа наберётся, а китайский выберут всего несколько ребят, в SISU после тестирования каждому подберут группу по уровню.</p>
       <a href="#join" data-lang="zh">Выбрать китайский <span aria-hidden="true">↗</span></a>
     </article>
   </div>
@@ -143,13 +143,13 @@
    </fieldset>
    <div class="inputs">
     <label>Возраст в поездке<select id="age"><option value="">Уточню позже</option><option>12 лет</option><option>13 лет</option><option>14 лет</option><option>15 лет</option><option>16 лет</option><option>17 лет</option><option>18 лет</option></select></label>
-    <label>Когда удобно?<select id="when"><option value="">Любой месяц</option><option>Июль</option><option>Август</option></select></label>
+    <label>Когда удобно?<select id="when"><option value="">Пока не знаем</option><option>Июль</option><option>Август</option><option value="both">Оба месяца</option></select></label>
    </div>
    <label id="level-box" hidden>Уровень английского<select id="level"><option value="">Пока не знаем</option><option>Начинающий</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1 и выше</option></select></label>
-   <div class="draft"><div>Ваше сообщение<button type="button" id="copy">Скопировать</button></div><p id="msg" aria-live="polite">Здравствуйте! Шанхай 2027. Пригласите нас на собрание для родителей. Помогите выбрать язык.</p></div>
-   <p id="notice" role="status">При открытии чата скопируем текст. Вставьте его в сообщение и нажмите «Отправить». Если бот предложит начать диалог, нажмите «Начать».</p>
+   <div class="draft"><div>Ваше сообщение<button type="button" id="copy">Скопировать</button></div><p id="msg" aria-live="polite">📝 Шанхай 2027. Здравствуйте! Пригласите нас на собрание для родителей. Помогите выбрать язык.</p></div>
+   <p id="notice" role="status">Нажмите «Скопировать». Откройте чат школы, вставьте текст и нажмите «Отправить». Если бот предложит начать диалог, сначала нажмите «Начать».</p>
    <div class="messengers"><a class="pill" data-chat href="https://max.ru/id245718463277_bot" target="_blank" rel="noopener noreferrer">Открыть MAX <span aria-hidden="true">↗</span></a><a class="pill" data-chat href="https://t.me/SPeakSmilebot" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a></div>
-   <noscript>Напишите в чат школы «Шанхай 2027», укажите возраст и язык, который интересует ребёнка.</noscript>
+   <noscript>Напишите в чат школы «📝 Шанхай 2027», укажите возраст и язык, который интересует ребёнка.</noscript>
  </form>
 </div></section>
 </main>
@@ -164,7 +164,7 @@
  <li><a href="https://commons.wikimedia.org/wiki/File:Zhujiajiao_canal_bridge.JPG">Чжуцзяцзяо · BrokenSphere</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
  <li><a href="https://commons.wikimedia.org/wiki/File:Boat_Huangpu_river_2.jpg">Хуанпу · kallerna</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
  <li><a href="https://commons.wikimedia.org/wiki/File:Mega-Lite_-_Happy_Valley_Shanghai_1.jpg">Happy Valley · Jeremy Thompson</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
- </ul></details>
+ </ul><p>Шрифты — <a href="fonts/geologica-OFL.txt">Geologica</a> и <a href="fonts/manrope-OFL.txt">Manrope</a>.</p></details>
  <p>© Speak&amp;Smile · Норильск &nbsp; · &nbsp; Программа предварительная. Даты и экскурсии зависят от выбранной смены.</p>
 </div></footer>
 </body>

@@ -9,12 +9,12 @@ function updateMessage(){
   const lang=form.elements.lang.value, month=byId('when').value, age=byId('age').value, level=byId('level').value;
   byId('level-box').hidden=lang!=='en';
   byId('level').disabled=lang!=='en';
-  const lines=['Здравствуйте! Шанхай 2027. Пригласите нас на собрание для родителей.'];
+  const lines=['📝 Шанхай 2027. Здравствуйте! Пригласите нас на собрание для родителей.'];
   if(age) lines.push('К поездке ребёнку будет '+age+'.');
   if(lang==='en') lines.push('Интересует английский. '+(level?'Уровень — '+level.toLowerCase().replace(/^([abc])/,m=>m.toUpperCase())+'.':'Нужна помощь с определением уровня.'));
   else if(lang==='zh') lines.push('Интересует китайский.');
   else lines.push('Помогите выбрать язык.');
-  lines.push(month?'Нам удобнее '+month.toLowerCase()+'.':'Подойдут и июль, и август.');
+  if(month)lines.push(month==='both'?'Подойдут и июль, и август.':'Нам удобнее '+month.toLowerCase()+'.');
   text.textContent=lines.join(' ');
   notice.textContent=start;
   byId('copy').textContent='Скопировать';
@@ -44,7 +44,7 @@ async function copyDraft(opening){
     if(ok)selection.removeAllRanges();
   }
   byId('copy').textContent=ok?'Скопировано ✓':'Скопировать';
-  notice.textContent=ok?(opening?'Вставьте сообщение в чат и нажмите «Отправить».':'Скопировано. Откройте чат школы, вставьте текст и нажмите «Отправить».'):'Скопируйте сообщение вручную или напишите в чат школы «Шанхай 2027» и укажите выбранный язык.';
+  notice.textContent=ok?(opening?'Вставьте сообщение в чат и нажмите «Отправить».':'Скопировано. Откройте чат школы, вставьте текст и нажмите «Отправить».'):'Скопируйте сообщение вручную или напишите в чат школы «📝 Шанхай 2027» и укажите выбранный язык.';
 }
 byId('copy').addEventListener('click',()=>copyDraft(false));
 document.querySelectorAll('[data-chat]').forEach(link=>link.addEventListener('click',()=>{
