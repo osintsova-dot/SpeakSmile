@@ -178,3 +178,38 @@ h2{font-size:clamp(31px,8.7vw,45px)}.lead{margin-top:14px;font-size:16.5px}
 @media(max-width:380px){.top-cta{font-size:13px;padding:10px 13px}.top-cta svg{display:none}.messengers{grid-template-columns:1fr}.cover p{font-size:16px}.hero-cta svg{width:18px}.ticket-in>div{font-size:14px}.head .brand{font-size:17px}.people figcaption{font-size:14px}.options article{padding:22px}.form{padding-inline:13px}.draft>div{display:block}.draft button{display:block}.draft{padding-top:15px}}
 @media(prefers-reduced-motion:no-preference){.cover>*{animation:appear .56s ease-out backwards}.cover h1{animation-delay:.06s}.cover p{animation-delay:.12s}.cover a,.cover small{animation-delay:.17s}@keyframes appear{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Августовская программа и семейный бюджет */
+.options p{width:93%;max-width:42ch}
+.phrase{display:grid;gap:4px;margin-top:auto;padding-top:16px;border-top:1px solid #45222c28;color:var(--tone)}
+.phrase b{font:650 clamp(18px,1.52vw,24px)/1.3 var(--display)}
+.phrase b[lang="zh"]{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;font-size:23px}
+.phrase span{font-size:15px}
+.evidence{display:flex;gap:40px;justify-content:space-between;align-items:center;margin-top:45px}
+.evidence h3{margin-bottom:12px}.evidence p{max-width:69ch;color:var(--muted)}
+.evidence .pill{flex:none;background:var(--violet)}.evidence .pill:hover{background:#45238c}
+.why,.budget{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.voice{border-left:3px solid var(--gold);padding-left:clamp(20px,3vw,46px)}
+.voice .author{margin:24px 0 0}.voice blockquote{font-size:clamp(18px,1.48vw,23px)}
+.price{background:#efe8ff}
+.budget h2{color:#53299d;font-size:clamp(38px,4.2vw,62px)}
+.budget .lead{color:var(--ink);font-weight:620;max-width:38ch}
+.inc{font-weight:800;margin:25px 0 12px}
+.budget ul{list-style:none;padding:0;margin:0}
+.budget li{position:relative;padding-left:28px;line-height:1.55;margin-bottom:10px}
+.budget li:before{content:'✓';position:absolute;left:0;top:0;font:700 19px/1.3 var(--body);color:var(--violet)}
+.extra,.fine{font-size:15px;color:#564e66;line-height:1.55;margin-top:20px}
+.payments{background:#fffdfa;padding:clamp(23px,3vw,46px);border-radius:22px;box-shadow:0 10px 24px #5228850c}
+.payments>p:first-of-type{margin-top:12px;color:var(--muted);font-size:16px}
+.payments dl,.payments dd{margin:0}
+.payments dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #e0d9e7;padding:12px 0}
+.payments dd,.payments dt{font-size:17px}
+.payments dd{font:620 18px/1.2 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;flex:none}
+.payments dl .initial{padding-top:23px;color:var(--violet);font-weight:800}
+.initial dt span{display:block;color:var(--muted);font-weight:550;font-size:14px}
+.payments .initial dd{font-size:23px}
+.payments dl .total{margin-top:14px;border:none;background:#fee59a;color:var(--ink);padding:14px;border-radius:10px;font-weight:800}
+.payments .total dd{font-size:clamp(18px,1.6vw,24px)}
+@media(max-width:1020px){.why,.budget{gap:4%}.payments .initial dd{font-size:19px}.options p{width:100%}}
+@media(max-width:940px){.why,.budget{grid-template-columns:1fr;gap:34px}.voice blockquote{max-width:58ch}.budget h2{font-size:clamp(32px,7vw,50px)}.evidence{align-items:flex-start;flex-direction:column;gap:18px}}
+@media(max-width:720px){.evidence{margin-top:30px}.evidence p,.budget li{font-size:16px}.voice .author{margin-top:15px}.payments{padding:21px 16px}.payments dt,.payments dd{font-size:16px}.payments dt{line-height:1.4}.payments dl .total{padding:12px}.payments .total dt{font-size:15px}.initial dt span{margin-top:4px;font-size:13px}.payments h3{font-size:25px}.fine{font-size:14px}.payments .initial dd{font-size:18px}.payments dl .initial{gap:8px}.payments dl .initial dt{max-width:17ch}.cover p{max-width:440px;width:100%}}
+@media(max-width:380px){.payments dl .initial{display:block}.payments .initial dd{margin-top:7px}.payments dl .initial dt{max-width:none}.payments dl .total{padding:10px}.payments .total dd{font-size:16px}.budget h2{font-size:30px}}
