@@ -190,14 +190,27 @@ h2{font-size:clamp(31px,8.7vw,45px)}.lead{margin-top:14px;font-size:16.5px}
 .why,.budget{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
 .voice{border-left:3px solid var(--gold);padding-left:clamp(20px,3vw,46px)}
 .voice .author{margin:24px 0 0}.voice blockquote{font-size:clamp(18px,1.48vw,23px)}
-.price{background:#efe8ff}
+.benefits,.price{background:#efe8ff}
+.included{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;border-bottom:1px solid #d5c7ec}
+.included .lead,.included-note{max-width:41ch}
+.included-note{margin-top:16px;font-weight:780;text-wrap:pretty}
+.included-list{list-style:none;padding:0;margin:0}
+.included-list li{display:flex;align-items:flex-start;gap:17px}
+.included-list li+li{border-top:1px solid #d5c7ec;padding-top:19px;margin-top:19px}
+.included-list svg{flex:none;width:40px;height:40px;padding:8px;border-radius:50%;background:#fffaf0;color:var(--violet);stroke-width:1.75}
+.included-list h3{font-size:clamp(19px,1.52vw,23px);line-height:1.2}
+.included-list p{margin-top:5px;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.budget .pill{margin-top:25px;background:var(--violet)}
+.budget .pill:hover{background:#45238c}
+@media(max-width:1020px){.included{gap:4%}}
+@media(max-width:940px){.included{grid-template-columns:1fr;gap:28px}.included .lead,.included-note{max-width:62ch}}
+@media(max-width:720px){.included-list li{gap:12px}.included-list svg{width:34px;height:34px;padding:6px}.included-list li+li{padding-top:16px;margin-top:16px}.included-note{font-size:16px}}
 .budget h2{color:#53299d;font-size:clamp(38px,4.2vw,62px)}
 .budget .lead{color:var(--ink);font-weight:620;max-width:38ch}
-.inc{font-weight:800;margin:25px 0 12px}
-.budget ul{list-style:none;padding:0;margin:0}
-.budget li{position:relative;padding-left:28px;line-height:1.55;margin-bottom:10px}
-.budget li:before{content:'✓';position:absolute;left:0;top:0;font:700 19px/1.3 var(--body);color:var(--violet)}
-.extra,.fine{font-size:15px;color:#564e66;line-height:1.55;margin-top:20px}
+.inc{font-weight:800;margin:25px 0 6px}
+.extra,.fine{font-size:16px;color:#564e66;line-height:1.55}
+.extra{max-width:41ch}
+.fine{font-size:15px;margin-top:20px}
 .payments{background:#fffdfa;padding:clamp(23px,3vw,46px);border-radius:22px;box-shadow:0 10px 24px #5228850c}
 .payments>p:first-of-type{margin-top:12px;color:var(--muted);font-size:16px}
 .payments dl,.payments dd{margin:0}
@@ -211,5 +224,5 @@ h2{font-size:clamp(31px,8.7vw,45px)}.lead{margin-top:14px;font-size:16.5px}
 .payments .total dd{font-size:clamp(18px,1.6vw,24px)}
 @media(max-width:1020px){.why,.budget{gap:4%}.payments .initial dd{font-size:19px}.options p{width:100%}}
 @media(max-width:940px){.why,.budget{grid-template-columns:1fr;gap:34px}.voice blockquote{max-width:58ch}.budget h2{font-size:clamp(32px,7vw,50px)}.evidence{align-items:flex-start;flex-direction:column;gap:18px}}
-@media(max-width:720px){.evidence{margin-top:30px}.evidence p,.budget li{font-size:16px}.voice .author{margin-top:15px}.payments{padding:21px 16px}.payments dt,.payments dd{font-size:16px}.payments dt{line-height:1.4}.payments dl .total{padding:12px}.payments .total dt{font-size:15px}.initial dt span{margin-top:4px;font-size:13px}.payments h3{font-size:25px}.fine{font-size:14px}.payments .initial dd{font-size:18px}.payments dl .initial{gap:8px}.payments dl .initial dt{max-width:17ch}.cover p{max-width:440px;width:100%}}
+@media(max-width:720px){.evidence{margin-top:30px}.evidence p{font-size:16px}.voice .author{margin-top:15px}.payments{padding:21px 16px}.payments dt,.payments dd{font-size:16px}.payments dt{line-height:1.4}.payments dl .total{padding:12px}.payments .total dt{font-size:15px}.initial dt span{margin-top:4px;font-size:13px}.payments h3{font-size:25px}.fine{font-size:14px}.payments .initial dd{font-size:18px}.payments dl .initial{gap:8px}.payments dl .initial dt{max-width:17ch}.cover p{max-width:440px;width:100%}}
 @media(max-width:380px){.payments dl .initial{display:block}.payments .initial dd{margin-top:7px}.payments dl .initial dt{max-width:none}.payments dl .total{padding:10px}.payments .total dd{font-size:16px}.budget h2{font-size:30px}}
