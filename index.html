@@ -999,6 +999,21 @@ form label.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;fon
       var form = document.getElementById('leadform');
       if(!form) return;
       var btn = document.getElementById('f-btn'), msg = document.getElementById('f-msg');
+      msg.setAttribute('role','status');
+      var website = document.createElement('input');
+      website.type = 'text';
+      website.name = 'website';
+      website.hidden = true;
+      website.style.display = 'none';
+      website.autocomplete = 'off';
+      website.tabIndex = -1;
+      website.setAttribute('aria-hidden','true');
+      form.appendChild(website);
+      function failure(res, fallback){
+        website.value = '';
+        if(res && ['name','phone','frequent'].indexOf(res.error) !== -1 && typeof res.message === 'string') return res.message;
+        return fallback;
+      }
       function show(text, ok){
         msg.hidden = false; msg.textContent = text;
         msg.style.background = ok ? 'rgba(16,185,129,.18)' : 'rgba(239,68,68,.18)';
@@ -1015,7 +1030,7 @@ form label.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;fon
         btn.disabled = true; btn.textContent = 'Отправляем…';
         fetch('https://ss-lead.o-sintsova.workers.dev/', {
           method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ name: name, phone: phone, age: age })
+          body: JSON.stringify({ website: !!website.value.trim(), name: name, phone: phone, age: age })
         }).then(function(r){ return r.json(); }).catch(function(){ return {ok:false}; })
           .then(function(res){
             if(res && res.ok){
@@ -1024,7 +1039,7 @@ form label.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;fon
               document.getElementById('f-name').value = '';
               document.getElementById('f-phone').value = '';
             } else {
-              show('❌ Ошибка отправки. Позвоните нам: +7 995 124-21-12', false);
+              show(failure(res, '❌ Ошибка отправки. Позвоните нам: +7 995 124-21-12'), false);
               btn.disabled = false; btn.textContent = 'Перезвоните мне';
             }
           });

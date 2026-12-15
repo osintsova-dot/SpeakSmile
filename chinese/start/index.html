@@ -233,16 +233,31 @@ form label.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;fon
 <script>
 (function(){
   var form=document.getElementById('leadform'), btn=document.getElementById('f-btn'), msg=document.getElementById('f-msg');
+  msg.setAttribute('role','status');
+  var website = document.createElement('input');
+  website.type = 'text';
+  website.name = 'website';
+  website.hidden = true;
+  website.style.display = 'none';
+  website.autocomplete = 'off';
+  website.tabIndex = -1;
+  website.setAttribute('aria-hidden','true');
+  form.appendChild(website);
+  function failure(res, fallback){
+    website.value = '';
+    if(res && ['name','phone','frequent'].indexOf(res.error) !== -1 && typeof res.message === 'string') return res.message;
+    return fallback;
+  }
   function show(t,ok){ msg.className='msg '+(ok?'ok':'err'); msg.textContent=t; }
   form.addEventListener('submit',function(e){ e.preventDefault();
     var name=document.getElementById('f-name').value.trim(), phone=document.getElementById('f-phone').value.trim(), age=document.getElementById('f-age').value;
     if(!name||!phone){ show('Заполните, пожалуйста, имя и телефон',false); return; }
     if(!document.getElementById('f-agree').checked){ show('Отметьте галочку согласия на обработку данных',false); return; }
     btn.disabled=true; btn.textContent='Отправляем…';
-    fetch('https://ss-lead.o-sintsova.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,age:'Китайский · '+age})})
+    fetch('https://ss-lead.o-sintsova.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({website:!!website.value.trim(), name:name,phone:phone,age:'Китайский · '+age})})
       .then(function(r){return r.json();}).catch(function(){return {ok:false};})
       .then(function(res){ if(res&&res.ok){ show('Заявка отправлена. Позвоним в ближайшее время!',true); btn.textContent='Отправлено ✓'; }
-        else { show('Не отправилось. Напишите нам «КИТАЙ» в Telegram или позвоните: +7 995 124-21-12',false); btn.disabled=false; btn.textContent='Записаться'; } });
+        else { show(failure(res, 'Не отправилось. Напишите нам «КИТАЙ» в Telegram или позвоните: +7 995 124-21-12'),false); btn.disabled=false; btn.textContent='Записаться'; } });
   });
   var v=document.querySelector('.phone video'); if(v){ v.play().catch(function(){}); }
 })();
