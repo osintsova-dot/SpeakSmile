@@ -5,7 +5,10 @@
       !/^\/shanghai\/(?:index\.html)?$/.test(location.pathname)) return;
   const allowed = new Map([
     ['vk:comment','vk_comment'], ['telegram:post','tg_post'],
-    ['instagram:reel','ig_reel'], ['instagram:story','ig_story']
+    ['instagram:reel','ig_reel'], ['instagram:story','ig_story'],
+    ['vk:story','vk_story'], ['vk:clip','vk_clip'],
+    ['telegram:story','tg_story'], ['telegram:video','tg_video'],
+    ['whatsapp:status','wa_status'], ['max:status','max_status'], ['max:post','max_post']
   ]);
   function channel() {
     const p = new URLSearchParams(location.search);
