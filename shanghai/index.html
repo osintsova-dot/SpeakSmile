@@ -17,7 +17,7 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preload" href="img/shanghai.webp" as="image">
 <link rel="preload" href="fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="app.js?v=4"></script>
 <script defer src="events.js?v=2"></script>
 </head>
@@ -25,8 +25,13 @@
 <header>
   <div class="wrap head">
     <a class="brand" href="https://speakandsmile.ru/" aria-label="На главную Speak and Smile"><img src="img/mark.png" width="36" height="41" alt=""><b>Speak<span>&amp;</span>Smile</b></a>
-    <nav aria-label="Основное меню"><a href="#study">Обучение</a><a href="#team">Команда</a><a href="#day">Программа</a><a href="#campus">Кампус</a><a href="#price">Стоимость</a></nav>
-    <a class="pill top-cta" href="#join">Записаться <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <nav aria-label="О поездке">
+      <a href="#study">Программа</a>
+      <a href="#day">Расписание</a>
+      <a href="#campus">Кампус</a>
+      <a href="#guides">Команда</a>
+    </nav>
+    <a class="pill top-cta" href="#price">Цена и рассрочка <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </div>
 </header>
 <main>
@@ -37,6 +42,11 @@
     <h1 id="title">«Мам, я сам <br><em>спрошу!»</em></h1>
     <p class="moment">Не понял ответ, попросил повторить помедленнее и&nbsp;сам договорился.</p>
     <p>Две недели английского с&nbsp;носителем в&nbsp;Шанхайском университете иностранных языков. На&nbsp;прогулках знакомимся с&nbsp;китайским языком и&nbsp;культурой Китая.</p>
+    <a class="teacher" href="#guides">
+      <img src="../assets/team/ksenia.jpg" alt="" width="50" height="50">
+      <span>Ксения Ивановна <strong>говорит по-китайски</strong></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
     <a href="#join" class="pill hero-cta">Хочу на встречу <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <small>Встреча для родителей бесплатная</small>
   </div>
@@ -49,7 +59,7 @@
 </div></div>
 
 <section class="wrap section" id="study">
-  <div class="eyebrow">01 &nbsp; / &nbsp; Зачем ехать</div>
+  <div class="eyebrow">01 &nbsp; / &nbsp; Учебная программа</div>
   <h2>Как продолжить разговор?</h2>
   <p class="lead">Представьте, что ребёнок заказывает чай. Продавец что-то быстро спрашивает. Педагог рядом и даёт ребёнку время ответить. Ребёнок просит повторить, понимает, что его спросили про лёд, и отвечает сам. Вот ради таких разговоров мы едем в Шанхай.</p>
   <div class="options">
@@ -80,16 +90,16 @@
   <div class="author"><img src="../assets/team/oksana.jpg" loading="lazy" alt=""><p>Оксана Синцова<span>Руководитель Speak&amp;Smile</span></p></div>
  </div>
  </div>
- <div class="people">
-  <div><h3>Кто будет рядом?</h3><p>Сопровождать группу планируют Ксения Ивановна и Наталья Александровна. Обеих вы знаете по школе в Норильске. Ксения Ивановна говорит по-китайски.</p></div>
-  <figure><img src="../assets/team/ksenia.jpg" alt="" loading="lazy"><figcaption>Ксения Шиллер<span>Преподаватель</span></figcaption></figure>
+ <div class="people" id="guides">
+  <div><h3>Кто будет рядом?</h3><p>Сопровождать группу планируют Ксения Ивановна и Наталья Александровна. Обеих вы знаете по школе в Норильске.</p></div>
+  <figure><img src="../assets/team/ksenia.jpg" alt="" loading="lazy"><figcaption>Ксения Шиллер<span>Преподаватель</span><strong>Говорит по&#8209;китайски</strong></figcaption></figure>
   <figure><img src="../assets/team/natalia.jpg" alt="" loading="lazy"><figcaption>Наталья Левченко<span>Администратор</span></figcaption></figure>
  </div>
 </div></section>
 
 <section class="wrap section day" id="day">
  <div>
-   <div class="eyebrow">03 &nbsp; / &nbsp; Программа</div><h2>Один день <br>в Шанхае</h2>
+   <div class="eyebrow">03 &nbsp; / &nbsp; Расписание</div><h2>Один день <br>в Шанхае</h2>
    <p class="lead">Представим среду, 4 августа. Утром у ребят английский, а после обеда в программе мастер-классы. Вот как может пройти этот день.</p>
    <ol class="timeline">
     <li><time>07:00</time><div><h3>Завтрак на кампусе</h3><p>После подъёма ребята собираются и идут на завтрак. В столовой встречаемся всей группой и сверяем планы.</p></div></li>
