@@ -1,0 +1,86 @@
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root{--ph-brand:#5c36bf;--ph-soft:#f0ebff;--ph-ink:#202448;--ph-accent:#ffdf64;--ph-yes:#d8f6e6;--ph-dark:#145b46;--ph-blue:#edf8fd;--ph-pale:#edefef;color:var(--ph-ink);font:550 16px/1.4 -apple-system,BlinkMacSystemFont,"Trebuchet MS",system-ui,sans-serif}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root *{box-sizing:border-box}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box{background:#fff;max-width:656px;margin:auto;border:1px solid #e6e5ef;border-radius:24px;padding:clamp(13px,3vw,24px);text-align:left}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-caption{font-size:13px;font-weight:750;color:var(--ph-brand)}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box h2{font-size:clamp(22px,5vw,29px);font-weight:850;margin:7px 0 12px;line-height:1.16;letter-spacing:-.5px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button[data-ph]{min-height:45px;min-width:44px;font:750 17px/1.25 -apple-system,BlinkMacSystemFont,"Trebuchet MS",system-ui,sans-serif;background:var(--ph-soft);color:var(--ph-brand);padding:9px 13px;box-shadow:none;border:0;border-radius:14px;letter-spacing:0;cursor:pointer;touch-action:manipulation}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button.ph-guide{font-size:14px;padding:7px 11px;background:transparent;text-decoration:underline}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button.ph-main,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button[aria-current=step]{background:var(--ph-brand);color:white}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-dots,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-row,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;align-items:center}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-dots button[data-ph]{flex:1;padding:5px;min-width:38px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-dots button:disabled{color:var(--ph-ink);opacity:.62;background:#eef0f6;cursor:default}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-task,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-note{margin:8px 0 12px;font-size:16px;line-height:1.42}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-grid button[data-ph]{font-size:22px;min-height:59px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box em{font-style:normal;border-bottom:3px solid #f6b009;color:#25195e;background:#fff2ad;border-radius:3px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-yes,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button.ph-yes{background:var(--ph-yes);color:var(--ph-dark)}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-house{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #eeedf4}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-house strong{color:var(--ph-brand);font-size:15px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-house div{display:flex;flex-wrap:wrap;gap:5px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-house button[data-ph]{font-size:17px;padding:6px 10px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds{margin:18px 0;gap:6px;flex-wrap:nowrap}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds button[data-ph],:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds span{font-size:clamp(22px,5vw,30px);display:grid;place-items:center;border-radius:14px;min-height:58px;min-width:0;padding:6px;flex:1;max-width:88px;font-weight:800}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds span:not(.ph-yes){background:#f2f2f8;color:#67687e;border-bottom:2px dashed #787787}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-sounds button.ph-target{background:var(--ph-accent);color:var(--ph-ink)}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-word,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-story{margin:14px 0;background:var(--ph-blue);padding:12px;border-radius:17px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-word b{font-size:32px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-pic{max-width:100%;height:103px;object-fit:contain;border-radius:13px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-story{flex-direction:column;text-align:center;font-size:22px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-story .ph-pic{height:auto;max-height:195px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-note{border-radius:14px;padding:12px;background:#fff1e0;color:#722c09}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-row+.ph-row,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-audio+div+.ph-row{margin-top:14px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-audio:empty{display:none}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-count{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:#50476e}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-meter{width:100%;height:7px;accent-color:#178663;margin:9px 0 14px;display:block;border:none;border-radius:6px;background:#eeeafa;overflow:hidden}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-meter::-webkit-progress-bar{background:#eeeafa}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-meter::-webkit-progress-value{background:#178663}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:16px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-flash{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:clamp(63px,9vh,84px);padding:9px 4px;letter-spacing:.01em}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-flash b{font:700 clamp(25px,7.6vw,36px)/1.08 "Trebuchet MS",system-ui,sans-serif;letter-spacing:0}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-flash small{display:block;font-size:14px;line-height:1.2}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-flash span{position:absolute;top:3px;right:7px;font-size:13px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-cards .ph-lit{background:var(--ph-accent);color:var(--ph-ink);box-shadow:inset 0 -4px 0 #e6ae09}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-pages{display:flex;justify-content:space-between;align-items:center;gap:8px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-pages:not(:empty){margin-top:12px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-pages+.ph-row{margin-top:12px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-pages button:last-child:not(:first-child){margin-left:auto}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-audio{margin-top:12px;color:#792800}
+@media(max-width:360px){:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-cards{gap:6px}:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-flash b{font-size:24px}:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-flash span{top:1px;right:5px}}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root{width:100%;max-width:100%;min-width:0;scroll-margin-top:68px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box{height:auto;width:100%;color:var(--ph-ink);text-align:left}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box h2{color:var(--ph-ink);text-align:left;text-wrap:balance}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button[data-ph]{display:inline-block;max-width:100%;width:auto;height:auto;margin:0;white-space:normal;position:relative;line-height:1.3;overflow-wrap:anywhere;text-transform:none;box-sizing:border-box}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button.ph-flash{display:flex;flex-direction:column}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-dots button[data-ph]{min-width:32px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-grid button[data-ph]{width:100%;min-width:0}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-sounds button[data-ph]{display:grid;min-width:0;font-weight:800;font-size:clamp(19px,5vw,28px);padding:3px;white-space:nowrap}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-trick{font-size:15px;padding:8px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-note{margin-block:12px;overflow-wrap:anywhere}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-mini{background:#f6f7fd;border-radius:17px;padding:9px 12px 14px;margin-top:13px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-mini .ph-ink{font-size:24px;text-transform:none;letter-spacing:1px;background:white;color:#202448;border:1px solid #cecae3}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-mini button:disabled{cursor:default;opacity:1}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-grid+.ph-task{margin-top:16px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-word img,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-grid img{width:auto;object-fit:contain;display:inline-block;margin:0;max-height:105px;position:static}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-story img{position:static}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-story{min-width:0}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button:focus-visible{outline:3px solid #03597c;outline-offset:2px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button:active:not(:disabled){transform:scale(.98)}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-guide{font-size:15px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-audio:not(:empty){font-size:14px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-row+.ph-row{margin-top:10px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-note.ph-yes{background:var(--ph-yes);color:var(--ph-dark)}
+@media(max-width:360px){
+ :is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box{padding:11px}
+ :is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button[data-ph]{padding-inline:8px;min-width:34px}
+ :is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-sounds{gap:4px}
+ :is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-sounds span,:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-sounds button[data-ph]{font-size:19px;padding:2px;min-height:50px}
+ :is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-grid button[data-ph]{font-size:19px;padding:5px}
+}
+
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box button.ph-model{position:relative}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-model span[aria-hidden]{position:absolute;left:5px;top:3px;font-size:15px;background:var(--ph-yes);width:20px;border-radius:10px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-story strong{line-height:1.36}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-task{margin:10px 0 12px;line-height:1.42}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-note{padding:12px;line-height:1.42;margin-block:12px;border-radius:14px}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-flash small{opacity:1}
+:is(#janPlan,#phone-phonics,body) .jp27.ph-root .ph-box .ph-grid img{max-width:90%}
