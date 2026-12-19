@@ -43,7 +43,8 @@ function sound(b,key){
  player.onerror=fail;player.onended=()=>{if(channel===player)stop()};player.play().catch(fail);
 }
 function display(html,scroll=true){
- stop();root.innerHTML=html;$('#go').hidden=!now;$('#seats').hidden=!!now;
+ window.JanBooks?.pause();stop();root.innerHTML=html;$('#go').hidden=!now;$('#seats').hidden=!!now;
+ window.JanBooks?.standard(root,now,!!l.ph&&!s.ok.ph,stop);
  if(scroll)window.scrollTo(0,0);save()
 }
 function card(html,scroll=true){
@@ -128,7 +129,7 @@ function sentence(note=''){
 }
 function talk(){
  const extra=l.extra.map(([url,label])=>'<a class="btn" href="'+e(url)+'">'+e(label)+' ↗</a>').join('');
- card('<p>'+e(l.produce)+'</p><label class="stack"><span class="hint">Ответь вслух или напиши здесь. Можно оставить поле пустым.</span><textarea id="mine" maxlength="1600" placeholder="My answer…" spellcheck="false">'+e(s.mine)+'</textarea></label><details><summary>Сравнить с примером</summary><p class="quote" lang="en">'+e(l.example)+'</p></details><div class="info"><b>Книга и тетрадь</b>'+e(l.book)+'</div>'+audio('book','Запись из учебника · '+e(l.cd))+(extra?'<section class="stack"><h3>Ещё практика</h3>'+extra+'<p class="hint">Когда закончишь, вернись сюда стрелкой браузера.</p></section>':'')+'<label style="display:block"><input type="checkbox" id="said" '+(s.said?'checked':'')+'> Я ответил и сверился с примером</label><div class="actions">'+button('finish','К плану ✓','solid',s.said?'':'disabled')+'</div>');
+ card('<p>'+e(l.produce)+'</p><label class="stack"><span class="hint">Ответь вслух или напиши здесь. Можно оставить поле пустым.</span><textarea id="mine" maxlength="1600" placeholder="My answer…" spellcheck="false">'+e(s.mine)+'</textarea></label><details><summary>Сравнить с примером</summary><p class="quote" lang="en">'+e(l.example)+'</p></details><div class="info"><b>Книга и тетрадь</b>'+e(l.book)+'</div>'+(window.JanBooks?.hasTracks?'':audio('book','Запись из учебника · '+e(l.cd)))+(extra?'<section class="stack"><h3>Ещё практика</h3>'+extra+'<p class="hint">Когда закончишь, вернись сюда стрелкой браузера.</p></section>':'')+'<label style="display:block"><input type="checkbox" id="said" '+(s.said?'checked':'')+'> Я ответил и сверился с примером</label><div class="actions">'+button('finish','К плану ✓','solid',s.said?'':'disabled')+'</div>');
  $('#mine').oninput=ev=>{s.mine=ev.target.value;save()};
  $('#said').onchange=ev=>{s.said=ev.target.checked;$('[data-act="finish"]').disabled=!s.said;save()}
 }
@@ -154,7 +155,7 @@ function summary(){
 root.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
  const [act,v,w]=b.dataset.act.split(':'),i=+v;
- if(act==='audio')return sound(b,v);
+ if(act==='audio'){window.JanBooks?.pause();return sound(b,v)}
  switch(act){
  case 'plan':return plan();
  case 'open':return open(v);
