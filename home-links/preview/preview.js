@@ -9,6 +9,16 @@
   const prefix='https://dnevnik.speakandsmile.ru/d/j27/';
   const base='/home-links/preview/?lesson=';
   const url=alias=>base+entry.code+(alias==='main.bin'?'':'&part='+alias);
+  function returnURL(){
+    const base='/home-links/';
+    try{
+      const data=JSON.parse(sessionStorage.getItem('ss:catalog:return'));
+      if(data && data.lesson===code && typeof data.hash==='string' && data.hash.length<160 &&
+         /^(?:#[a-z0-9/-]*)?$/.test(data.hash) && Number.isFinite(data.at) &&
+         data.at<=Date.now() && Date.now()-data.at<7200000) return base+data.hash;
+    }catch{}
+    return base+'#jan27';
+  }
   let busy=false, waiting=false;
   function notice(text,login=false,retry=true){
     $('notice').textContent=text;
@@ -38,11 +48,12 @@
       for(const file of entry.files){
         if(file.name.endsWith('-trainer.bin'))s=s.replaceAll('href="trainer.html"','href="'+url(file.name)+'"');
       }
+      s=s.replaceAll('target="_blank"','target="_self"');
       s=s.replace('and «Я сделал(а)»: the score goes to your teacher.','Your score stays in this preview.');
     }
-    s=s.replaceAll(prefix,prefix+'owner/');
+    s=s.replaceAll(prefix,prefix+'preview/');
     if(!s.includes("connect-src 'none'")||/submit\.js|localStorage\.|\/home-done|\/assets\/home-jan27\/extras\//.test(s))throw Error('unexpected content');
-    const strip='<div id="ownerNote" style="position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:6px 8px;line-height:1.35;background:#eee7ff;color:#492887;font:600 12px/1.4 system-ui;text-align:center"><a style="color:inherit;text-decoration:underline" href="/home-links/#jan27">К каталогу</a><span>Просмотр · без сдачи в журнал</span></div>';
+    const strip='<div id="ownerNote" style="position:relative;display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;padding:6px 8px;line-height:1.35;background:#eee7ff;color:#492887;font:600 12px/1.4 system-ui;text-align:center"><a id="returnCatalog" style="display:inline-flex;align-items:center;min-height:38px;color:inherit;text-decoration:underline" href="'+returnURL()+'">← К каталогу</a><span>Просмотр · без сдачи в журнал</span></div>';
     return s.replace(/<body(?: class=(?:kids|teen))?>/,tag=>tag+strip);
   }
   async function load(){
@@ -50,12 +61,16 @@
     busy=true;
     notice('Открываем урок…',false,false);
     try{
-      const res=await fetch(prefix+'owner/'+entry.code+'/'+item.name,{
+      const res=await fetch(prefix+'preview/'+entry.code+'/'+item.name,{
         credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
         signal:AbortSignal.timeout?.(20000)
       });
-      if(res.status===401||res.status===403){
-        notice((res.status===403?'Нужен вход владельца. ':'')+'Войдите в Дневник как владелец школы в этом браузере и вернитесь на эту вкладку. Урок откроется автоматически.',true);
+      if(res.status===401){
+        notice('Войдите в каталог один раз на этом устройстве. После входа урок откроется здесь.',true,false);
+        return;
+      }
+      if(res.status===403){
+        notice('Просмотр доступен сотрудникам школы. Проверьте, под какой учётной записью открыт Дневник на этом устройстве.');
         return;
       }
       if(res.status!==200)throw Error('unavailable');
@@ -74,9 +89,14 @@
     notice('Выберите урок в каталоге и нажмите «Просмотр».',false,false);
     return;
   }
+  $('back').href=returnURL();
   $('name').textContent=entry.title;
+  $('sign').onclick=()=>{
+    if(!window.SSCatalogConnect){location.reload();return}
+    window.SSCatalogConnect.open(load);
+  };
   $('retry').onclick=load;
-  const resume=()=>{if(waiting&&!document.hidden)load()};
+  const resume=()=>{if(waiting&&!document.hidden&&!$('catalogConnect'))load()};
   document.addEventListener('visibilitychange',resume);
   window.addEventListener('focus',resume);
   load();

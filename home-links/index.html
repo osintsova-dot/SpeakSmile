@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#6C3FC5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Урок дома">
+<meta name="referrer" content="no-referrer">
 <title>Ссылки «Урок дома» · Speak&Smile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -232,6 +236,16 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
 #janIssue a,#janIssue button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font:inherit;font-weight:750;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #issueLogin{background:var(--p);color:white}
 #issueRetry{background:white;color:var(--pd)}
+#janIssue button:not(#issueLogin){background:#fff;color:var(--pd)}
+#janIssue[data-state=ready]{gap:6px;justify-content:space-between;margin-top:8px}
+#janIssue[data-state=ready] #issueText{flex:1 1 98px;font-size:13px;font-weight:600;color:#68548a}
+#janIssue[data-state=ready] button{min-height:40px;padding:6px 10px;font-size:13px}
+#issueLogin{min-height:44px}
+@media(display-mode:standalone){
+  .mast{padding-top:env(safe-area-inset-top)}
+  header{top:env(safe-area-inset-top)}
+  body{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+}
 </style></head>
 <body><div id="tabs">
 <div class="mast"><div class="hw mast-row">
@@ -265,7 +279,9 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
 
 <div id="janIssue" hidden>
   <span id="issueText" role="status"></span>
-  <a id="issueLogin" href="https://dnevnik.speakandsmile.ru/login" target="_blank" rel="noopener noreferrer" hidden>Войти в Дневник ↗</a>
+  <button id="issueLogin" type="button" aria-haspopup="dialog" hidden>Войти в каталог</button>
+  <button id="issueRemember" type="button" hidden>Запомнить вход</button>
+  <button id="issueForget" type="button" hidden>Забыть устройство</button>
   <button id="issueRetry" type="button" hidden>Проверить ещё раз</button>
 </div>
 <div class="msg"><details class="msgbox" id="msgbox"><summary>✉️ Сообщение родителю<span class="chev"></span></summary><div class="msgbody">
@@ -280,7 +296,7 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
 <p>Выберите курс и раздел или введите тему в поиск. «Сейчас» показывает уроки этой и соседних недель. На вкладке «Январь» можно выбрать группу и увидеть даты занятий.</p>
 <p>Жёлтым отмечена текущая неделя, зелёным — прошедшая. В GMF 1 и 2 «наши» — продолжающие, «новые» — группы с нуля.</p>
 <p>Кнопка копирования у урока сохраняет текст ДЗ со ссылкой. «Все ссылки юнита» копирует их одним списком.</p>
-<p>Чтобы выдать январский урок, войдите в Дневник как сотрудник в этом браузере. Скопируйте ДЗ кнопкой у урока и вставьте его целиком. Ребёнку достаточно нажать на ссылку. Она открывает один урок и работает при пересылке. Кнопка «Просмотр» открывает урок владельцу школы без сдачи в журнал.</p>
+<p>Для январских уроков один раз войдите в каталог с логином и паролем сотрудника. На личном устройстве вход сохраняется на 180 дней. Скопируйте ДЗ кнопкой у урока и вставьте его целиком. Ребёнку достаточно нажать на ссылку. Она открывает один урок и работает при пересылке. Нажмите «Просмотр», чтобы открыть урок без сдачи в журнал.</p>
 </details></div>
 <div id="toast"></div>
 <script>
@@ -317,45 +333,129 @@ for(const row of document.querySelectorAll('.jan .ls')){
   if(!code)continue;
   const link=document.createElement('a');
   link.href='/home-links/preview/?lesson='+encodeURIComponent(code);
-  link.className='owner-link';link.textContent='Просмотр';link.target='_blank';link.rel='noopener noreferrer';
-  link.title='Просмотр владельца без сдачи в журнал';
-  link.setAttribute('aria-label','Просмотр владельца · '+row.querySelector('.t b').textContent);
+  link.className='owner-link';link.textContent='Просмотр';link.rel='noreferrer';
+  link.title='Посмотреть урок без сдачи в журнал';
+  link.setAttribute('aria-label','Просмотр урока · '+row.querySelector('.t b').textContent);
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    const hash=location.hash?address():'';
+    try{
+      sessionStorage.setItem('ss:catalog:return',JSON.stringify({
+        lesson:code,hash,group:group.value,list:listMode||!!q.value.trim(),
+        y:window.scrollY,top:row.getBoundingClientRect().top,at:Date.now()
+      }));
+    }catch{}
+    if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){
+      event.preventDefault();
+      location.assign(link.href);
+    }
+  });
   row.querySelector('.acts').append(link);
 }
-// The catalog knows the lesson paths. Only an authenticated staff session can
-// supply the per-lesson fragments. Keep them out of the DOM, history and storage.
+/* Password entry runs only inside the school's isolated frame. */
+(() => {
+  'use strict';
+  const origin='https://dnevnik.speakandsmile.ru';
+  function open(onSuccess){
+    if(window.top!==window){
+      alert('Откройте каталог в отдельном окне, чтобы войти.');
+      return;
+    }
+    if(document.getElementById('catalogConnect'))return;
+    const dialog=document.createElement('dialog');
+    dialog.id='catalogConnect';
+    dialog.setAttribute('aria-labelledby','connectTitle');
+    const style=document.createElement('style');
+    style.textContent=`
+      #catalogConnect{position:fixed;inset:0;box-sizing:border-box;width:min(410px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;box-shadow:0 12px 64px #1c103040;color:#2a2140;background:#fff;font-family:system-ui,sans-serif}
+      #catalogConnect::backdrop{background:rgba(30,18,53,.54)}
+      #catalogConnect>div{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px}
+      #connectTitle{font:800 21px/1.26 system-ui,sans-serif;margin:0;color:#2a2140}
+      #catalogConnectClose{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:none;background:#f2ecff;color:#522599;font:500 27px/1 system-ui,sans-serif;border-radius:50%;cursor:pointer}
+      #catalogConnect iframe{width:calc(100% - 36px);height:308px;display:block;border:0;margin:0 18px 10px}
+    `;
+    const head=document.createElement('div');
+    const title=document.createElement('h2');
+    title.id='connectTitle';
+    title.textContent='Вход в каталог';
+    const close=document.createElement('button');
+    close.id='catalogConnectClose';
+    close.type='button';
+    close.textContent='×';
+    close.setAttribute('aria-label','Закрыть окно входа');
+    head.append(title,close);
+    const frame=document.createElement('iframe');
+    frame.title='Вход сотрудника Speak & Smile';
+    frame.referrerPolicy='no-referrer';
+    frame.src=origin+'/d/j27/connect';
+    function remove(){
+      window.removeEventListener('message',receive);
+      window.removeEventListener('pagehide',remove);
+      if(dialog.open)dialog.close();
+      dialog.remove();
+    }
+    function receive(event){
+      if(!dialog.open || !frame.contentWindow || event.origin!==origin ||
+         event.source!==frame.contentWindow || event.data?.type!=='ss-catalog-connected')return;
+      remove();
+      onSuccess();
+    }
+    close.addEventListener('click',remove);
+    dialog.addEventListener('close',remove,{once:true});
+    dialog.addEventListener('click',e=>{if(e.target===dialog)remove()});
+    dialog.append(style,head,frame);
+    document.body.append(dialog);
+    window.addEventListener('message',receive);
+    window.addEventListener('pagehide',remove);
+    dialog.showModal();
+  }
+  window.SSCatalogConnect=Object.freeze({open});
+})();
+
+// Only a verified employee session can supply the per-lesson fragments.
+// The device cookie is opaque to this page. Never store lesson links.
 const issue = (() => {
   const box=document.getElementById('janIssue');
   const login=document.getElementById('issueLogin');
   const retry=document.getElementById('issueRetry');
-  let keys=null, version=0, relevant=false;
+  const remember=document.getElementById('issueRemember');
+  const forget=document.getElementById('issueForget');
+  const text=document.getElementById('issueText');
+  const api='https://dnevnik.speakandsmile.ru/d/j27/';
+  const options={credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
+  let keys=null, version=0, relevant=false, saving=false;
   const labels={
-    loading:'Проверяем вход сотрудника…',
-    login:'Чтобы выдать январскую ссылку, войдите как сотрудник и вернитесь сюда. Ученикам пароль не нужен.',
-    denied:'Для выдачи январских ссылок нужен вход сотрудника школы. Ученикам пароль не нужен.',
-    error:'Не удалось получить январские ссылки. Проверьте подключение и повторите попытку.'
+    loading:'Проверяем вход…',
+    saving:'Обновляем вход…',
+    login:'Войдите один раз на этом устройстве, чтобы смотреть уроки и копировать ДЗ.',
+    denied:'Нужен аккаунт сотрудника. Если в Дневнике открыт семейный аккаунт, выйдите из него и повторите проверку.',
+    error:'Не удалось получить ссылки. Проверьте подключение и повторите попытку.',
+    remembered:'Вход сохранён',
+    diary:'Вход через Дневник'
   };
   function visible(){
-    box.hidden=!relevant || box.dataset.state==='ready';
+    box.hidden=!relevant || box.dataset.state==='idle' ||
+      (box.dataset.state==='ready' && !box.dataset.device);
   }
-  function state(name){
+  function state(name,device=''){
     box.dataset.state=name;
-    document.getElementById('issueText').textContent=labels[name]||'';
-    login.hidden=name!=='login'&&name!=='denied';
-    retry.hidden=name==='ready'||name==='loading';
+    box.dataset.device=device;
+    text.textContent=labels[device||name]||'';
+    login.hidden=name!=='login';
+    retry.hidden=!['error','denied'].includes(name);
+    remember.hidden=device!=='diary';
+    forget.hidden=device!=='remembered'&&name!=='denied';
     visible();
   }
   async function load(){
-    if(!january.size||document.hidden||box.dataset.state==='loading')return;
+    if(!january.size||document.hidden||saving||box.dataset.state==='loading')return;
     const run=++version;
     keys=null;
     state('loading');
     const control=new AbortController();
     const timeout=setTimeout(()=>control.abort(),15000);
     try{
-      const response=await fetch('https://dnevnik.speakandsmile.ru/d/j27/links',{
-        credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal
-      });
+      const response=await fetch(api+'links',{...options,signal:control.signal});
       if(run!==version)return;
       if(response.status===401)return state('login');
       if(response.status===403)return state('denied');
@@ -373,21 +473,65 @@ const issue = (() => {
         next.set(path,value);
       }
       if(new Set(next.values()).size!==next.size)throw Error();
+      const device=response.headers.get('X-Catalog-Device');
       keys=next;
-      state('ready');
+      state('ready',['remembered','diary'].includes(device)?device:'');
+      return true;
     }catch{if(run===version)state('error')}
     finally{clearTimeout(timeout)}
   }
   function clear(){
     ++version;
     keys=null;
-    box.dataset.state='idle';
-    box.hidden=true;
+    state('idle');
   }
   function resume(){
-    if(!document.hidden && box.dataset.state!=='ready')load();
+    if(!document.hidden && box.dataset.state!=='ready'&&!document.getElementById('catalogConnect'))load();
   }
+  let signal;
+  try{
+    signal=new BroadcastChannel('ss-catalog-connection');
+    signal.onmessage=event=>{if(event.data==='refresh'){clear();resume()}};
+  }catch{}
+  function connect(){
+    window.SSCatalogConnect.open(async()=>{
+      clear();
+      signal?.postMessage('refresh');
+      if(await load())toast('Вход выполнен. Нажмите кнопку у урока ещё раз.');
+      else if(box.dataset.state==='login')text.textContent='Не получилось сохранить вход. Проверьте, разрешены ли файлы cookie для сайта.';
+    });
+  }
+  async function changeDevice(action){
+    if(saving||window.top!==window)return;
+    const keep=action==='remember';
+    if(!confirm(keep?'Запомнить вход в каталог на 180 дней? Выбирайте это только на личном устройстве.':'Забыть вход в каталог на этом устройстве? Если Дневник открыт, на общем устройстве выйдите и из него.'))return;
+    saving=true;
+    clear();
+    state('saving');
+    const control=new AbortController();
+    const timeout=setTimeout(()=>control.abort(),15000);
+    let ok=false;
+    try{
+      const response=await fetch(api+action,{...options,method:'POST',
+        headers:{'Content-Type':'text/plain'},body:action,signal:control.signal});
+      ok=response.status===204;
+    }catch{}finally{
+      clearTimeout(timeout);
+      saving=false;
+    }
+    clear();
+    if(ok)signal?.postMessage('refresh');
+    const ready=await load();
+    if(!ok||keep&&(!ready||box.dataset.device!=='remembered')||!keep&&box.dataset.device==='remembered'){
+      toast('Не удалось подтвердить изменение. Попробуйте ещё раз.');
+    }else if(!keep){
+      toast(ready?'Устройство забыто. Вход через Дневник ещё действует.':'Вход на устройстве удалён.');
+    }else toast('Вход сохранён на 180 дней.');
+  }
+  login.addEventListener('click',connect);
   retry.addEventListener('click',load);
+  remember.addEventListener('click',()=>changeDevice('remember'));
+  forget.addEventListener('click',()=>changeDevice('disconnect'));
   document.addEventListener('visibilitychange',()=>document.hidden?clear():resume());
   window.addEventListener('pagehide',clear);
   window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
@@ -398,9 +542,10 @@ const issue = (() => {
     link(path){
       const key=keys?.get(path);
       if(!key){
+        if(box.dataset.state==='login'){connect();return null}
         if(box.dataset.state==='idle')resume();
         box.scrollIntoView({block:'center'});
-        toast(box.dataset.state==='loading'?'Подождите немного':'Ссылка пока недоступна');
+        toast(box.dataset.state==='denied'?'Нужен вход сотрудника':box.dataset.state==='error'?'Повторите проверку входа':'Подождите немного');
         return null;
       }
       return path+'#j'+key;
@@ -645,5 +790,27 @@ group.addEventListener('change',()=>{
 window.addEventListener('hashchange',fromHash);
 fromHash();
 
+// Restore layout only. No inputs, search text, issued URLs or user identities.
+function returnToLesson(){
+  let saved;
+  try{
+    saved=JSON.parse(sessionStorage.getItem('ss:catalog:return'));
+    sessionStorage.removeItem('ss:catalog:return');
+  }catch{return}
+  if(!saved||!Number.isFinite(saved.at)||saved.at>Date.now()||Date.now()-saved.at>7200000||
+     saved.hash!==(location.hash?address():'')||!Number.isFinite(saved.y))return;
+  const row=Array.from(document.querySelectorAll('.jan .ls')).find(r=>
+    previewCodes.get(r.querySelector('.open-lesson').dataset.url)===saved.lesson);
+  if(!row)return;
+  if(janTab()&&groups.has(saved.group))group.value=saved.group;
+  if(saved.list===true)listMode=true;
+  filter();
+  requestAnimationFrame(()=>{
+    if(!row.getClientRects().length)return;
+    if(Number.isFinite(saved.top))window.scrollBy(0,row.getBoundingClientRect().top-saved.top);
+    else window.scrollTo(0,saved.y);
+  });
+}
+window.addEventListener('pageshow',returnToLesson);
 </script>
 </body></html>
