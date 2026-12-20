@@ -424,6 +424,50 @@ const issue = (() => {
   const api='https://dnevnik.speakandsmile.ru/d/j27/';
   const options={credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
   let keys=null, version=0, relevant=false, saving=false;
+  // Keep the owner's review separate from every button that issues a pupil link.
+  const entry=document.createElement('div');
+  entry.id='janReview';
+  entry.hidden=true;
+  entry.style.cssText='max-width:760px;margin:14px auto 0;padding-inline:var(--gutter)';
+  const action=document.createElement('a');
+  action.style.cssText='display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 18px;border-radius:20px;background:linear-gradient(115deg,#492199,#6c3fc5);color:white;text-decoration:none;box-shadow:0 6px 15px #47248922';
+  action.referrerPolicy='no-referrer';
+  const info=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('span');
+  title.style.cssText='display:block;font-size:18px;line-height:1.25';
+  detail.style.cssText='display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#f6eeff';
+  title.textContent='Посмотреть новый январь';
+  detail.textContent='Уроки и тесты · без отправки в журнал';
+  const arrow=document.createElement('span');
+  arrow.textContent='→';
+  arrow.setAttribute('aria-hidden','true');
+  arrow.style.cssText='flex:none;width:36px;text-align:center;line-height:36px;border-radius:50%;background:#ffdb70;color:#30185b;font-size:23px;font-weight:800';
+  info.append(title,detail);
+  action.append(info,arrow);
+  entry.append(action);
+  document.getElementById('directory').before(entry);
+  // Hold the six Level 4 links for later. The Christmas block didn't replace Level 3.
+  const reserve=document.querySelector('.course[data-c="genki"] .unit[data-u="jan27-dg"]');
+  if(reserve){
+    reserve.querySelector('.utitle').textContent='Level 4 · Danger · резерв';
+    for(const row of reserve.querySelectorAll('.ls')){
+      const url=row.querySelector('.open-lesson')?.dataset.url;
+      if(!url||!/^https:\/\/speakandsmile\.ru\/genki\/home\/dg-l[1-6]\/$/.test(url))continue;
+      const lesson=january.get(url);
+      if(!lesson)continue;
+      lesson.wk=lesson.wk.map(w=>({...w,week:'',a:'',b:''}));
+      row.dataset.now='0';
+      for(const tag of row.querySelectorAll('.wk'))tag.textContent='После Challenge';
+    }
+  }
+  let available=false;
+  async function checkReview(run){
+    try{
+      const answer=await fetch(api+'bright/check',options);
+      if(run!==version||box.dataset.state!=='ready'||answer.status!==204)return;
+      available=true;
+      visible();
+    }catch{} // An unavailable preview must not interfere with ordinary homework.
+  }
   const labels={
     loading:'Проверяем вход…',
     saving:'Обновляем вход…',
@@ -434,11 +478,24 @@ const issue = (() => {
     diary:'Вход через Дневник'
   };
   function visible(){
-    box.hidden=!relevant || box.dataset.state==='idle' ||
+    const jan=!document.getElementById('janfilter').classList.contains('hide');
+    entry.hidden=!jan||!available;
+    if(!entry.hidden){
+      detail.textContent=group.value==='Genki English'?'Level 3 · Challenge · без отправки в журнал':'Уроки и тесты · без отправки в журнал';
+      action.href=api+'bright/index.html'+(groups.has(group.value)?'#group='+encodeURIComponent(group.value):'');
+    }else action.removeAttribute('href');
+    const showLogin=jan&&document.getElementById('results').hidden&&
+      ['login','error','denied'].includes(box.dataset.state);
+    const directory=document.getElementById('directory');
+    if(showLogin&&box.parentElement===document.getElementById('results'))directory.before(box);
+    if(!showLogin&&box.parentElement!==document.getElementById('results'))document.getElementById('match').after(box);
+    box.hidden=(!relevant&&!showLogin) || box.dataset.state==='idle' ||
       (box.dataset.state==='ready' && !box.dataset.device);
   }
   function state(name,device=''){
+    available=false;
     box.dataset.state=name;
+    if(name==='ready')checkReview(version);
     box.dataset.device=device;
     text.textContent=labels[device||name]||'';
     login.hidden=name!=='login';
