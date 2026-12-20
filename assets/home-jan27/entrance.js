@@ -37,16 +37,30 @@
    }
  }
  trigger.onclick = basic;
+ const api = 'https://dnevnik.speakandsmile.ru/d/j27/';
+ const options = () => ({credentials:'include',cache:'no-store',redirect:'error',
+   referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(18000)});
+ const ask = 'Открой ссылку целиком из домашнего задания. Если урок не откроется, попроси учителя прислать ссылку ещё раз.';
  async function enter() {
+   // Only the school server sees the code from the fragment, never the static host or the hand-in.
+   const signed = location.hash.startsWith('#j');
    try {
-     const response = await fetch('https://dnevnik.speakandsmile.ru/d/j27/' + cfg.resource,
-       {credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(18000)});
+     if (signed) {
+       const match = /^#j([0-9a-f]{48})(?:-(p[1-4]))?$/.exec(location.hash);
+       const code = /^([a-z0-9-]{1,48})\/main\.bin$/.exec(cfg.resource);
+       if (!match || !code) return info(ask);
+       const ticket = await fetch(api+'pass/'+code[1], {...options(),method:'POST',
+         headers:{'Content-Type':'text/plain'},body:match[1]});
+       if (ticket.status !== 204) {
+         if(ticket.status>=500)throw Error();
+         return info(ask);
+       }
+       history.replaceState(null,'',location.pathname+location.search+(match[2]?'#'+match[2]:''));
+     }
+     const response = await fetch(api+cfg.resource,options());
      if (response.status === 401 || response.status === 403) {
-       if (cfg.basic) return basic();
-       info(response.status === 401
-          ? 'Войди в Дневник как ученик. Затем вернись сюда и нажми «Проверить доступ». Если у тебя ещё нет входа, обратись к учителю.'
-          : 'Проверь, что ты вошёл как ученик и открыл ссылку из домашнего задания своей группы. Если всё верно, попроси учителя проверить доступ.');
-       return;
+       if (!signed && cfg.basic) return basic();
+       return info(ask);
      }
      await show(response,cfg.digest);
    } catch {

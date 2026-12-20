@@ -215,6 +215,23 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
   .unit-group{margin:6px 0 4px}
   #units .names:not(.jumps):not(.topics) button{font-size:12px}
 }
+.owner-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:5px 12px;border-radius:12px;background:#eee7ff;color:#522599;font-size:14px;font-weight:750;text-decoration:none}
+.owner-link:hover{background:#e1d5ff}
+@media(max-width:680px){
+  .jan .ls{grid-template-columns:40px minmax(0,1fr);align-items:start}
+  .jan .ls .acts{grid-column:1/-1;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:7px}
+  .jan .ls .act{height:42px;width:42px}
+  .jan .owner-link{min-height:42px;margin-right:auto;order:-1}
+}
+@media(max-width:359px){
+  .jan .ls .acts{gap:5px}
+  .jan .owner-link{padding-inline:7px;font-size:13px}
+}
+#janIssue{max-width:760px;margin:12px auto 0;padding-inline:var(--gutter);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#issueText{flex:1 1 270px;color:var(--pd);line-height:1.35;font-size:14px;font-weight:650}
+#janIssue a,#janIssue button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font:inherit;font-weight:750;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#issueLogin{background:var(--p);color:white}
+#issueRetry{background:white;color:var(--pd)}
 </style></head>
 <body><div id="tabs">
 <div class="mast"><div class="hw mast-row">
@@ -246,6 +263,11 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
 <div id="results" hidden>
   <div class="match" id="match" role="status" hidden></div>
 
+<div id="janIssue" hidden>
+  <span id="issueText" role="status"></span>
+  <a id="issueLogin" href="https://dnevnik.speakandsmile.ru/login" target="_blank" rel="noopener noreferrer" hidden>Войти в Дневник ↗</a>
+  <button id="issueRetry" type="button" hidden>Проверить ещё раз</button>
+</div>
 <div class="msg"><details class="msgbox" id="msgbox"><summary>✉️ Сообщение родителю<span class="chev"></span></summary><div class="msgbody">
   <div class="frow"><div><label>Родитель</label><input id="fParent" placeholder="Мария Ивановна" autocomplete="off"></div><div><label>Ребёнок</label><input id="fChild" placeholder="Миша" autocomplete="off"></div></div>
   <div class="frow"><div><label>Пропустил(а)</label><div class="seg" id="fSex"><button type="button" data-v="m" aria-pressed="true">он</button><button type="button" data-v="f">она</button></div></div><div><label>Дата урока</label><input id="fDate" type="date"></div></div>
@@ -258,7 +280,7 @@ header{padding-block:12px;box-shadow:0 4px 14px #2b136616}
 <p>Выберите курс и раздел или введите тему в поиск. «Сейчас» показывает уроки этой и соседних недель. На вкладке «Январь» можно выбрать группу и увидеть даты занятий.</p>
 <p>Жёлтым отмечена текущая неделя, зелёным — прошедшая. В GMF 1 и 2 «наши» — продолжающие, «новые» — группы с нуля.</p>
 <p>Кнопка копирования у урока сохраняет текст ДЗ со ссылкой. «Все ссылки юнита» копирует их одним списком.</p>
-<p>Для январских материалов учебника нужен вход ученика в Дневник и ссылка в выданном домашнем задании его группы.</p>
+<p>Чтобы выдать январский урок, войдите в Дневник как сотрудник в этом браузере. Скопируйте ДЗ кнопкой у урока и вставьте его целиком. Ребёнку достаточно нажать на ссылку. Она открывает один урок и работает при пересылке. Кнопка «Просмотр» открывает урок владельцу школы без сдачи в журнал.</p>
 </details></div>
 <div id="toast"></div>
 <script>
@@ -281,19 +303,131 @@ for(const c of DATA)for(const u of c.units)if(u.jan27)for(const r of u.rows){
 }
 for(const label of groups)group.add(new Option(label,label));
 const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function openAction(path,jan){
+  if(jan)return `<button type="button" class="act open-lesson" title="Открыть как ученик" aria-label="Открыть как ученик" data-url="${path}">${I_OPEN}</button>`;
+  return `<a class="act" title="Открыть" href="${path}" target="_blank" rel="noopener">${I_OPEN}</a>`;
+}
 function render(){ const m=document.getElementById('main'); m.innerHTML=DATA.map(c=>`<section class="course" data-c="${c.id}"><h2>${esc(c.name)} <a href="${SITE}/${c.id}/home/" target="_blank" rel="noopener">главная курса ↗</a></h2>`+
   c.units.map(u=>`<div class="unit${u.jan27?' jan':''}" data-u="${u.id}"><div class="uhead"><span class="ulab">${esc(u.lab)}</span><span class="utitle">${esc(u.title)}</span><button class="uall" data-c="${c.id}" data-u="${u.id}">Все ссылки юнита</button></div>`+
-    u.rows.map(r=>`<div class="ls" data-now="${isNow(r.wk)?1:0}" data-s="${esc((c.name+' '+u.lab+' '+u.title+' '+r.n+' '+r.h2+' '+r.p+' '+r.href).toLowerCase())}"><div class="n">${esc(r.n)}</div><div class="t"><b>${esc(r.h2)}</b><span>${esc(r.p)}</span><span class="wks">${wks(r.wk)}</span><span class="url">${esc(url(c.id,r.href).replace('https://',''))}</span></div><div class="acts"><button class="act copy" title="Скопировать текст ДЗ со ссылкой" data-url="${url(c.id,r.href)}" data-t="${esc(r.h2)}">${I_COPY}</button><button class="act msg" title="Сообщение родителю со ссылкой" data-url="${url(c.id,r.href)}" data-t="${esc(r.h2)}" data-u="${esc(u.jan27?u.lab:u.lab+(u.id==='st'?'':' · урок '+r.n.replace('L','')))}">✉️</button><button class="act share" title="Поделиться" data-url="${url(c.id,r.href)}" data-t="${esc(c.name+' · '+u.lab+' · '+r.n+' '+r.h2)}">${I_SHARE}</button><a class="act" title="Открыть" href="${url(c.id,r.href)}" target="_blank" rel="noopener">${I_OPEN}</a></div></div>`).join('')+`</div>`).join('')+`</section>`).join('')+'<p class="empty hide" id="empty">Ничего не нашлось</p>'; }
+    u.rows.map(r=>`<div class="ls" data-now="${isNow(r.wk)?1:0}" data-s="${esc((c.name+' '+u.lab+' '+u.title+' '+r.n+' '+r.h2+' '+r.p+' '+r.href).toLowerCase())}"><div class="n">${esc(r.n)}</div><div class="t"><b>${esc(r.h2)}</b><span>${esc(r.p)}</span><span class="wks">${wks(r.wk)}</span>${u.jan27?'':`<span class="url">${esc(url(c.id,r.href).replace('https://',''))}</span>`}</div><div class="acts"><button class="act copy" title="Скопировать текст ДЗ со ссылкой" data-url="${url(c.id,r.href)}" data-t="${esc(r.h2)}">${I_COPY}</button><button class="act msg" title="Сообщение родителю со ссылкой" data-url="${url(c.id,r.href)}" data-t="${esc(r.h2)}" data-u="${esc(u.jan27?u.lab:u.lab+(u.id==='st'?'':' · урок '+r.n.replace('L','')))}">✉️</button><button class="act share" title="Поделиться" data-url="${url(c.id,r.href)}" data-t="${esc(c.name+' · '+u.lab+' · '+r.n+' '+r.h2)}">${I_SHARE}</button>${openAction(url(c.id,r.href),u.jan27)}</div></div>`).join('')+`</div>`).join('')+`</section>`).join('')+'<p class="empty hide" id="empty">Ничего не нашлось</p>'; }
 render();
+const previewCodes=new Map(Object.entries({"https://speakandsmile.ru/gateway/home/u5-check/": "gw-u5-check", "https://speakandsmile.ru/gateway/home/u5-l2-j27/": "gw-u5-l2-j27", "https://speakandsmile.ru/gateway/home/u5-l3/": "gw-u5-l3", "https://speakandsmile.ru/gateway/home/u5-l4/": "gw-u5-l4", "https://speakandsmile.ru/gateway/home/u5-l5/": "gw-u5-l5", "https://speakandsmile.ru/gateway/home/u5-l6/": "gw-u5-l6", "https://speakandsmile.ru/genki/home/dg-l1/": "genki-dg-l1", "https://speakandsmile.ru/genki/home/dg-l2/": "genki-dg-l2", "https://speakandsmile.ru/genki/home/dg-l3/": "genki-dg-l3", "https://speakandsmile.ru/genki/home/dg-l4/": "genki-dg-l4", "https://speakandsmile.ru/genki/home/dg-l5/": "genki-dg-l5", "https://speakandsmile.ru/genki/home/dg-l6/": "genki-dg-l6", "https://speakandsmile.ru/gia1/home/mid-speak-j27/": "gia1-mid-speak-j27", "https://speakandsmile.ru/gia1/home/u5-l1/": "gia1-u5-l1", "https://speakandsmile.ru/gia1/home/u5-l2/": "gia1-u5-l2", "https://speakandsmile.ru/gia1/home/u5-l3/": "gia1-u5-l3", "https://speakandsmile.ru/gia1/home/u5-l4/": "gia1-u5-l4", "https://speakandsmile.ru/gia1/home/u5-l5/": "gia1-u5-l5", "https://speakandsmile.ru/gia2/home/u4-l5-j27/": "gia2-u4-l5-j27", "https://speakandsmile.ru/gia2/home/u4-l6-j27/": "gia2-u4-l6-j27", "https://speakandsmile.ru/gia2/home/u4-l7-j27/": "gia2-u4-l7-j27", "https://speakandsmile.ru/gia2/home/u4-test-j27/": "gia2-u4-test-j27", "https://speakandsmile.ru/gia2/home/u5-l1/": "gia2-u5-l1", "https://speakandsmile.ru/gia2/home/u5-l2/": "gia2-u5-l2", "https://speakandsmile.ru/gia2/home/u5-l3/": "gia2-u5-l3", "https://speakandsmile.ru/gmf1/home/u3-test-j27/": "gmf1-u3-test-j27", "https://speakandsmile.ru/gmf1/home/u4-l1-j27/": "gmf1-u4-l1-j27", "https://speakandsmile.ru/gmf1/home/u4-l2-j27/": "gmf1-u4-l2-j27", "https://speakandsmile.ru/gmf1/home/u4-l3-j27/": "gmf1-u4-l3-j27", "https://speakandsmile.ru/gmf1/home/u4-l4-j27/": "gmf1-u4-l4-j27", "https://speakandsmile.ru/gmf1/home/u4-l6-j27/": "gmf1-u4-l6-j27", "https://speakandsmile.ru/gmf1/home/u5-l1/": "gmf1-u5-l1", "https://speakandsmile.ru/gmf1/home/u5-l2/": "gmf1-u5-l2", "https://speakandsmile.ru/gmf1/home/u5-l3/": "gmf1-u5-l3", "https://speakandsmile.ru/gmf1/home/u5-l4/": "gmf1-u5-l4", "https://speakandsmile.ru/gmf1/home/u5-l5/": "gmf1-u5-l5", "https://speakandsmile.ru/gmf1/home/u5-l6/": "gmf1-u5-l6", "https://speakandsmile.ru/gmf2/home/u3-test-j27/": "gmf2-u3-test-j27", "https://speakandsmile.ru/gmf2/home/u4-l1-j27/": "gmf2-u4-l1-j27", "https://speakandsmile.ru/gmf2/home/u4-l2-j27/": "gmf2-u4-l2-j27", "https://speakandsmile.ru/gmf2/home/u4-l3-j27/": "gmf2-u4-l3-j27", "https://speakandsmile.ru/gmf2/home/u4-l4-j27/": "gmf2-u4-l4-j27", "https://speakandsmile.ru/gmf2/home/u4-l6-j27/": "gmf2-u4-l6-j27", "https://speakandsmile.ru/gmf2/home/u5-l1/": "gmf2-u5-l1", "https://speakandsmile.ru/gmf2/home/u5-l2/": "gmf2-u5-l2", "https://speakandsmile.ru/gmf2/home/u5-l3/": "gmf2-u5-l3", "https://speakandsmile.ru/gmf2/home/u5-l4/": "gmf2-u5-l4", "https://speakandsmile.ru/gmf2/home/u5-l5/": "gmf2-u5-l5", "https://speakandsmile.ru/gmf2/home/u5-l6/": "gmf2-u5-l6", "https://speakandsmile.ru/gmf3/home/u5-l1/": "gmf3-u5-l1", "https://speakandsmile.ru/gmf3/home/u5-l2/": "gmf3-u5-l2", "https://speakandsmile.ru/gmf3/home/u5-l3/": "gmf3-u5-l3", "https://speakandsmile.ru/gmf3/home/u5-l4/": "gmf3-u5-l4", "https://speakandsmile.ru/gmf3/home/u5-l5/": "gmf3-u5-l5", "https://speakandsmile.ru/gmf3/home/u5-l6/": "gmf3-u5-l6", "https://speakandsmile.ru/gmf4/home/u5-l1/": "gmf4-u5-l1", "https://speakandsmile.ru/gmf4/home/u5-l2/": "gmf4-u5-l2", "https://speakandsmile.ru/gmf4/home/u5-l3/": "gmf4-u5-l3", "https://speakandsmile.ru/gmf4/home/u5-l4/": "gmf4-u5-l4", "https://speakandsmile.ru/gmf4/home/u5-l5/": "gmf4-u5-l5", "https://speakandsmile.ru/gmf4/home/u5-l6/": "gmf4-u5-l6", "https://speakandsmile.ru/mimi/home/dr-1-j27/": "mimi-dr-1-j27", "https://speakandsmile.ru/mimi/home/dr-2-j27/": "mimi-dr-2-j27", "https://speakandsmile.ru/mimi/home/dr-3/": "mimi-dr-3", "https://speakandsmile.ru/mimi/home/dr-4/": "mimi-dr-4", "https://speakandsmile.ru/mimi/home/dr-5/": "mimi-dr-5", "https://speakandsmile.ru/mimi/home/dr-6/": "mimi-dr-6", "https://speakandsmile.ru/prepare3/home/b6-check/": "prep3-b6-check", "https://speakandsmile.ru/prepare3/home/midterm-j27/": "prep3-midterm-j27", "https://speakandsmile.ru/prepare3/home/u11-l1/": "prep3-u11-l1", "https://speakandsmile.ru/prepare3/home/u11-l2/": "prep3-u11-l2", "https://speakandsmile.ru/prepare3/home/u12-l1/": "prep3-u12-l1", "https://speakandsmile.ru/prepare3/home/u12-l2/": "prep3-u12-l2", "https://speakandsmile.ru/prepare4/home/b6-check/": "prep4-b6-check", "https://speakandsmile.ru/prepare4/home/midterm-j27/": "prep4-midterm-j27", "https://speakandsmile.ru/prepare4/home/u11-l1/": "prep4-u11-l1", "https://speakandsmile.ru/prepare4/home/u11-l2/": "prep4-u11-l2", "https://speakandsmile.ru/prepare4/home/u12-l1/": "prep4-u12-l1", "https://speakandsmile.ru/prepare4/home/u12-l2/": "prep4-u12-l2", "https://speakandsmile.ru/prepare5/home/b5-test-j27/": "prep5-b5-test-j27", "https://speakandsmile.ru/prepare5/home/b6-check/": "prep5-b6-check", "https://speakandsmile.ru/prepare5/home/midterm-j27/": "prep5-midterm-j27", "https://speakandsmile.ru/prepare5/home/u11-l1/": "prep5-u11-l1", "https://speakandsmile.ru/prepare5/home/u11-l2/": "prep5-u11-l2", "https://speakandsmile.ru/prepare5/home/u12-l1/": "prep5-u12-l1", "https://speakandsmile.ru/prepare5/home/u12-l2/": "prep5-u12-l2"}));
+for(const row of document.querySelectorAll('.jan .ls')){
+  const code=previewCodes.get(row.querySelector('.open-lesson').dataset.url);
+  if(!code)continue;
+  const link=document.createElement('a');
+  link.href='/home-links/preview/?lesson='+encodeURIComponent(code);
+  link.className='owner-link';link.textContent='Просмотр';link.target='_blank';link.rel='noopener noreferrer';
+  link.title='Просмотр владельца без сдачи в журнал';
+  link.setAttribute('aria-label','Просмотр владельца · '+row.querySelector('.t b').textContent);
+  row.querySelector('.acts').append(link);
+}
+// The catalog knows the lesson paths. Only an authenticated staff session can
+// supply the per-lesson fragments. Keep them out of the DOM, history and storage.
+const issue = (() => {
+  const box=document.getElementById('janIssue');
+  const login=document.getElementById('issueLogin');
+  const retry=document.getElementById('issueRetry');
+  let keys=null, version=0, relevant=false;
+  const labels={
+    loading:'Проверяем вход сотрудника…',
+    login:'Чтобы выдать январскую ссылку, войдите как сотрудник и вернитесь сюда. Ученикам пароль не нужен.',
+    denied:'Для выдачи январских ссылок нужен вход сотрудника школы. Ученикам пароль не нужен.',
+    error:'Не удалось получить январские ссылки. Проверьте подключение и повторите попытку.'
+  };
+  function visible(){
+    box.hidden=!relevant || box.dataset.state==='ready';
+  }
+  function state(name){
+    box.dataset.state=name;
+    document.getElementById('issueText').textContent=labels[name]||'';
+    login.hidden=name!=='login'&&name!=='denied';
+    retry.hidden=name==='ready'||name==='loading';
+    visible();
+  }
+  async function load(){
+    if(!january.size||document.hidden||box.dataset.state==='loading')return;
+    const run=++version;
+    keys=null;
+    state('loading');
+    const control=new AbortController();
+    const timeout=setTimeout(()=>control.abort(),15000);
+    try{
+      const response=await fetch('https://dnevnik.speakandsmile.ru/d/j27/links',{
+        credentials:'include',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal
+      });
+      if(run!==version)return;
+      if(response.status===401)return state('login');
+      if(response.status===403)return state('denied');
+      if(response.status!==200)throw Error();
+      const values=await response.json();
+      if(run!==version)return;
+      if(!values||Array.isArray(values)||typeof values!=='object'||
+          Object.keys(values).length!==previewCodes.size||previewCodes.size!==january.size)throw Error();
+      const next=new Map();
+      for(const path of january.keys()){
+        const code=previewCodes.get(path);
+        if(!code||!Object.prototype.hasOwnProperty.call(values,code))throw Error();
+        const value=values[code];
+        if(typeof value!=='string'||value.length!==48||!/^[a-f0-9]{48}$/.test(value))throw Error();
+        next.set(path,value);
+      }
+      if(new Set(next.values()).size!==next.size)throw Error();
+      keys=next;
+      state('ready');
+    }catch{if(run===version)state('error')}
+    finally{clearTimeout(timeout)}
+  }
+  function clear(){
+    ++version;
+    keys=null;
+    box.dataset.state='idle';
+    box.hidden=true;
+  }
+  function resume(){
+    if(!document.hidden && box.dataset.state!=='ready')load();
+  }
+  retry.addEventListener('click',load);
+  document.addEventListener('visibilitychange',()=>document.hidden?clear():resume());
+  window.addEventListener('pagehide',clear);
+  window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+  window.addEventListener('focus',resume);
+  load();
+  return {
+    show(needed){relevant=needed;visible()},
+    link(path){
+      const key=keys?.get(path);
+      if(!key){
+        if(box.dataset.state==='idle')resume();
+        box.scrollIntoView({block:'center'});
+        toast(box.dataset.state==='loading'?'Подождите немного':'Ссылка пока недоступна');
+        return null;
+      }
+      return path+'#j'+key;
+    }
+  };
+})();
+
 if(navigator.share) document.body.classList.add('canshare');
 let toastT=null; function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2000); }
-function copyText(txt,btn){ const done=ok=>{ toast(ok?'Скопировано ✓':'Не скопировалось — выдели адрес вручную'); if(ok&&btn){ btn.classList.add('ok'); setTimeout(()=>btn.classList.remove('ok'),1400); } };
-  const legacy=()=>{ try{ const t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,txt.length); const ok=document.execCommand('copy'); t.remove(); return ok; }catch(e){ return false; } };
+function copyText(txt,btn){ const done=ok=>{ toast(ok?'Скопировано ✓':'Не удалось скопировать'); if(ok&&btn){ btn.classList.add('ok'); setTimeout(()=>btn.classList.remove('ok'),1400); } };
+  const legacy=()=>{
+    // Never use a lesson link or parent message as an element value.
+    const t=document.createElement('textarea');
+    let copied=false;
+    const transfer=e=>{ if(e.clipboardData){e.preventDefault();e.clipboardData.setData('text/plain',txt);copied=true;} };
+    try{
+      t.value=' ';t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.append(t);t.select();t.setSelectionRange(0,1);
+      document.addEventListener('copy',transfer,true);document.execCommand('copy');return copied;
+    }catch{return false}
+    finally{document.removeEventListener('copy',transfer,true);t.remove()}
+  };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(legacy())); else done(legacy()); }
 const F={parent:'',child:'',sex:'m',date:''};
 const OLD=/\/(gia\d|prepare\d|gateway)\//; // старшие: Get Involved, Prepare, Gateway
 function hwText(u){
-  if(january.has(u))return `🏠 Урок дома\n${u}\n\nПройди задания по порядку. Если ошибёшься, посмотри подсказку и попробуй ещё раз. В конце ответь на три вопроса.${JAN_SUBMIT?'\nКогда закончишь все блоки, нажми «Я сделал!», чтобы учитель увидел результат.':''}`;
+  if(january.has(u.split('#')[0]))return `🏠 Урок дома\n${u}\n\nПройди задания по порядку. Если ошибёшься, посмотри подсказку и попробуй ещё раз. В конце ответь на три вопроса.${JAN_SUBMIT?'\nКогда закончишь все блоки, нажми «Я сделал!», чтобы учитель увидел результат.':''}`;
   return OLD.test(u)
   ? `🏠 Урок дома: ${u}
 Был на уроке — пройди ещё раз, чтобы закрепить: слова, видео, задания с автопроверкой.
@@ -306,27 +440,33 @@ function hwText(u){
 ✍️ В конце напиши своё имя и фамилию и нажми «Я сделал!» — учитель увидит, что ты молодец.
 🪙 Выполнишь все задания на 80% — Спики выдаст 1 монету, на 100% — 2 монеты! Копи знания и деньги, которые потратишь в декабре в магазине!`; }
 const fmtDate=v=>{ if(!v) return ''; const [y,m,d]=v.split('-'); return `${d}.${m}`; };
-function message(url,title,unit){ const p=F.parent.trim(), c=F.child.trim(), d=fmtDate(F.date), v=F.sex==='f'?'пропустила':'пропустил';
+function message(url,title,unit,hideLink=false){ const p=F.parent.trim(), c=F.child.trim(), d=fmtDate(F.date), v=F.sex==='f'?'пропустила':'пропустил';
   const hi=p?`Здравствуйте, ${p}!`:'Здравствуйте!'; const who=c?`${c} ${v}`:(F.sex==='f'?'Ваша дочка пропустила':'Ваш ребёнок пропустил');
   const les=title?` («${title}»${unit?', '+unit:''})`:''; const when=d?` ${d}`:'';
-  if(january.has(url)||(!url&&janTab())){
-    return `${hi} ${who} урок${when}${les}. Его можно пройти дома.\n${url||'[ссылка на урок]'}\n\nВнутри есть объяснение, задания с подсказками и три вопроса для самопроверки.${JAN_SUBMIT?' Когда ребёнок пройдёт все блоки, попросите его нажать «Я сделал!». Тогда учитель увидит результат.':''}\n\nЕсли что-то не откроется, напишите нам 🙂`;
+  if(january.has(url.split('#')[0])||(!url&&janTab())){
+    return `${hi} ${who} урок${when}${les}. Его можно пройти дома.\n${hideLink?'[ссылка на урок]':url||'[ссылка на урок]'}\n\nВнутри есть объяснение, задания с подсказками и три вопроса для самопроверки.${JAN_SUBMIT?' Когда ребёнок пройдёт все блоки, попросите его нажать «Я сделал!». Тогда учитель увидит результат.':''}\n\nЕсли что-то не откроется, напишите нам 🙂`;
   }
   return `${hi} ${who} урок${when}${les}. Предлагаем пройти его дома по ссылке, это займёт 15–20 минут:\n${url||'[ссылка на урок]'}\n\nВнутри всё, что было на уроке: аудио и видео, тренажёры слов и задания с автопроверкой. Открывается на телефоне, без установки и входа.\n\nВ конце ребёнок пишет имя и фамилию и нажимает «Я сделал» — учитель получает результат и отмечает урок в журнале. Если что-то не откроется, напишите нам 🙂`; }
 let lastMsg=null;
-function preview(){ const m=message(lastMsg?lastMsg.url:'',lastMsg?lastMsg.title:'',lastMsg?lastMsg.unit:''); document.getElementById('preview').innerHTML=esc(m).replace(/(https?:\/\/\S+|\[ссылка на урок\])/,'<span class="lnk">$1</span>'); }
+function preview(){ const m=message(lastMsg?lastMsg.url:'',lastMsg?lastMsg.title:'',lastMsg?lastMsg.unit:'',true); document.getElementById('preview').innerHTML=esc(m).replace(/(https?:\/\/\S+|\[ссылка на урок\])/,'<span class="lnk">$1</span>'); }
 ['fParent','fChild'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{ F[id==='fParent'?'parent':'child']=e.target.value; preview(); }));
 document.getElementById('fDate').addEventListener('input',e=>{ F.date=e.target.value; preview(); });
 document.getElementById('fSex').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; F.sex=b.dataset.v; document.querySelectorAll('#fSex button').forEach(x=>x.setAttribute('aria-pressed',x===b)); preview(); });
 document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
-  if(b.classList.contains('msg')){ lastMsg={url:b.dataset.url,title:b.dataset.t,unit:b.dataset.u}; preview(); const m=message(b.dataset.url,b.dataset.t,b.dataset.u); document.getElementById('msgbox').open=true;
-    if(navigator.share){ navigator.share({text:m}).catch(()=>copyText(m,b)); } else copyText(m,b); return; }
-  if(b.classList.contains('copy')) copyText(hwText(b.dataset.url),b);
-  else if(b.classList.contains('share')) navigator.share({title:b.dataset.t,text:b.dataset.t,url:b.dataset.url}).catch(()=>{});
+  const path=b.dataset.url;
+  const destination=path&&b.closest('.jan')?issue.link(path):path;
+  if(path&&!destination)return;
+  if(b.classList.contains('open-lesson')){ window.open(destination,'_blank','noopener,noreferrer');return; }
+  if(b.classList.contains('msg')){ lastMsg={url:b.dataset.url,title:b.dataset.t,unit:b.dataset.u}; preview(); const m=message(destination,b.dataset.t,b.dataset.u); document.getElementById('msgbox').open=true;
+    if(navigator.share){ navigator.share({text:m}).catch(err=>{if(err.name!=='AbortError'||!b.closest('.jan'))copyText(m,b)}); } else copyText(m,b); return; }
+  if(b.classList.contains('copy')) copyText(hwText(destination),b);
+  else if(b.classList.contains('share')) navigator.share({title:b.dataset.t,text:b.dataset.t,url:destination}).catch(()=>{});
   else if(b.classList.contains('uall')){
     const c=DATA.find(x=>x.id===b.dataset.c), u=c.units.find(x=>x.id===b.dataset.u);
     const rows=u.jan27&&janTab()&&group.value?u.rows.filter(r=>r.wk.some(w=>w.line===group.value)):u.rows;
-    copyText(`${c.name} · ${u.lab} · ${u.title}\n`+rows.map(r=>`${r.n} ${r.h2} — ${url(c.id,r.href)}`).join('\n'),b);
+    const links=rows.map(r=>{const path=url(c.id,r.href);return u.jan27?issue.link(path):path;});
+    if(links.some(link=>!link))return;
+    copyText(`${c.name} · ${u.lab} · ${u.title}\n`+rows.map((r,i)=>`${r.n} ${r.h2} — ${links[i]}`).join('\n'),b);
   }else if(b.classList.contains('tab'))selectTab(b.dataset.c);
 });
 const q=document.getElementById('q');
@@ -360,6 +500,7 @@ function filter(){
   });
   document.getElementById('empty').classList.toggle('hide',!!any);
   updatePicker(any);
+  issue.show(!document.getElementById('results').hidden&&!!document.querySelector('.course:not(.hide) .unit.jan:not(.hide)'));
 }
 // The address stores only a validated period, course and unit. No form or search text.
 const byId=id=>document.getElementById(id);
