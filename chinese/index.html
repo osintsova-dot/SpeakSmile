@@ -71,7 +71,7 @@ function draw(g){
   g.cfg.lessons.forEach((l,i)=>{
     const open=g.isOpen(l.id), needCode=g.needCode(l.id);
     const el=document.createElement(open||needCode?'a':'div'); el.className='card'+(open?'':' locked')+(needCode?' code':'')+((g.teacher&&!l.isOpen)?' teacher':''); el.style.setProperty('--i',i);
-    if(open) el.href=l.id+'/';
+    if(open) el.href=l.id+'/' +(l.id==='review-21'?'?v=23':'');
     if(needCode){ el.href='#'; el.onclick=e=>{ e.preventDefault(); g.askCode().then(draw); }; }
     const st = needCode ? '🔒 Ученикам группы'
       : (l.free && !g.member && !g.teacher) ? 'Пробный · открыт всем'
@@ -79,11 +79,6 @@ function draw(g){
     el.innerHTML=`<div class="n">${i+1}</div><div><div class="zh" lang="zh">${l.zh}</div><div class="py">${l.py} · ${l.ru}</div><div class="ru">${l.what}</div></div><span class="st">${st}</span>`;
     list.appendChild(el);
   });
-  if(g.teacher && !g.lesson('review-21')){
-    const card=document.createElement('a'); card.href='review-21/'; card.className='card teacher'; card.style.setProperty('--i',20);
-    card.innerHTML='<div class="n">21</div><div><div class="zh" lang="zh">复习</div><div class="py">Fùxí · Своя игра</div><div class="ru">22 декабря · уроки 1–20 · в классе и дома</div></div><span class="st">Закрытый просмотр</span>';
-    list.appendChild(card);
-  }
   if(g.teacher && !document.querySelector('.tbadge')){ const b=document.createElement('div'); b.className='tbadge'; b.textContent='Режим учителя'; document.body.appendChild(b); }
 }
 ZhGate.ready.then(g=>{ draw(g); document.getElementById('codebtn').onclick=()=>g.askCode().then(draw); document.getElementById('tl').hidden=g.teacher; document.getElementById('tlogin').onclick=e=>{ e.preventDefault(); g.askCode().then(draw); }; }).catch(()=>{ document.getElementById('list').innerHTML='<p style="font-weight:700">Не получилось загрузить уроки — похоже, пропала связь.</p><button onclick="location.reload()" style="border:0;border-radius:999px;padding:12px 20px;background:#fff;color:#6C3FC5;font:800 16px/1 var(--f);cursor:pointer">Попробовать ещё раз</button>'; });
