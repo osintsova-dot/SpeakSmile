@@ -71,7 +71,7 @@ function draw(g){
   g.cfg.lessons.forEach((l,i)=>{
     const open=g.isOpen(l.id), needCode=g.needCode(l.id);
     const el=document.createElement(open||needCode?'a':'div'); el.className='card'+(open?'':' locked')+(needCode?' code':'')+((g.teacher&&!l.isOpen)?' teacher':''); el.style.setProperty('--i',i);
-    if(open) el.href=l.id+'/' +(l.id==='review-21'?'?v=23':'');
+    if(open) el.href=l.id+'/' +(l.id==='review-21'?'?v=60min':'');
     if(needCode){ el.href='#'; el.onclick=e=>{ e.preventDefault(); g.askCode().then(draw); }; }
     const st = needCode ? '🔒 Ученикам группы'
       : (l.free && !g.member && !g.teacher) ? 'Пробный · открыт всем'
